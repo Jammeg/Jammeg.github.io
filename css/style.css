@@ -321,3 +321,5 @@ pre.code .k { color: #f0a46b; }
 .p-head .ext a:hover { text-decoration-color: currentColor; }
 .p-head .status { display: inline-flex; align-items: center; gap: 8px; margin: 0 0 14px; padding: 5px 12px; border: 1px solid var(--line); border-radius: 999px; font-size: 13.5px; color: var(--ink-2); }
 .p-head .status span { width: 7px; height: 7px; border-radius: 50%; background: var(--accent, #d9541e); }
+.hscroll { overflow-x: auto; -webkit-overflow-scrolling: touch; border-radius: 4px; }
+@media (max-width: 680px) { .hscroll svg { min-width: 720px; } }
