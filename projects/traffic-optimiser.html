@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Traffic signal optimiser - Jamie Megoran</title>
+  <meta name="description" content="A Python pipeline that counts vehicles from aerial video with YOLOv8, fits arrival distributions, and uses particle swarm optimisation inside a Monte Carlo simulation to set traffic light timings.">
+  <meta property="og:title" content="Traffic signal optimiser">
+  <meta property="og:image" content="https://megoran.uk/img/tr-detection.jpg">
+  <link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css?v=4">
+</head>
+<body>
+
+<nav class="nav" aria-label="Main">
+  <a href="../index.html#projects" aria-current="page">Projects</a>
+  <a href="../about.html">About</a>
+  <a class="cta" href="../index.html#contact">Contact</a>
+</nav>
+
+<header class="p-head wrap">
+  <a class="back" href="../index.html#projects">&larr; All projects</a>
+  <h1>Traffic signal optimiser</h1>
+  <p class="lede">A Python program that takes aerial video of a real junction, counts the traffic with computer vision, and works out the best green time for each direction. It got 100% and a special acknowledgement.</p>
+  <dl class="facts">
+    <div><dt>Context</dt><dd>First-year Computational Tools coursework</dd></div>
+    <div><dt>Team</dt><dd>Individual</dd></div>
+    <div><dt>Timeline</dt><dd>2025 - 26</dd></div>
+    <div><dt>Tools</dt><dd>Python, YOLOv8, SciPy, particle swarm optimisation, Monte Carlo</dd></div>
+  </dl>
+</header>
+
+<figure class="fig wide">
+  <img src="../img/tr-detection.jpg" alt="Aerial frame of a four-way junction with vehicle bounding boxes and four counting regions" width="1600" height="794">
+  <figcaption>YOLOv8 detections and the four counting regions, one per approach.</figcaption>
+</figure>
+
+<div class="stats">
+  <div><b>90%+</b><span>vehicle detection accuracy</span></div>
+  <div><b>180 s &rarr; &lt;30 s</b><span>rush-hour wait in the model</span></div>
+  <div><b>100%</b><span>mark, with special acknowledgement</span></div>
+</div>
+
+<article class="prose text">
+  <h2>The problem</h2>
+  <p>Fixed-cycle lights assume traffic arrives at a steady rate, but arrivals are random, so the timings have to be designed around a distribution. I split the problem into four stages.</p>
+
+  <h3>1. Counting the traffic</h3>
+  <p>A pre-trained YOLOv8 model detects the vehicles, and a polygon on each approach counts only detections whose centre falls inside. Stopped cars were being counted again and again, so I added spatial de-duplication: a detection is ignored if its centre is within a few pixels of one seen three frames earlier.</p>
+
+  <h3>2. Fitting the arrivals</h3>
+  <p>The counts became arrival rates, fitted against Poisson, binomial and negative binomial distributions with goodness-of-fit tests, and scaled by the number of lanes on each approach.</p>
+</article>
+
+<figure class="fig mid plain">
+  <img src="../img/tr-poisson.png" alt="Bar chart of observed arrivals per second with fitted Poisson, binomial and negative binomial curves" loading="lazy">
+  <figcaption>Observed arrivals per second for one direction against the fitted distributions.</figcaption>
+</figure>
+
+<article class="prose text">
+  <h3>3. Optimising the timings</h3>
+  <p>There are far too many timing combinations to try them all, so particle swarm optimisation (Clerc and Kennedy coefficients) minimises total waiting time under limits such as a minimum green. It converges within about 30 iterations.</p>
+
+  <h3>4. Monte Carlo over the uncertainty</h3>
+  <p>The saturation headway, the gap between cars leaving a queue, is itself random (1.8 to 2.2 s), so I ran the whole optimisation 2000 times with sampled inputs to get a distribution of optimal green times.</p>
+</article>
+
+<figure class="fig mid plain">
+  <img src="../img/tr-montecarlo.png" alt="Four histograms of optimal green times with fitted lognormal curves" loading="lazy">
+  <figcaption>Optimal green times from 2000 Monte Carlo runs for each direction, with lognormal fits.</figcaption>
+</figure>
+
+<article class="prose text">
+  <h2>Results</h2>
+  <p>The optimal green times are skewed right, not normal. That does not break the central limit theorem: they are solutions of a constrained nonlinear optimisation, not sums of random variables, and the minimum green cuts off the left tail. A lognormal fit matched with Kolmogorov-Smirnov statistics of about 0.03.</p>
+</article>
+
+<div class="text">
+  <table class="data">
+    <thead><tr><th>Direction</th><th class="num">Adjusted arrival rate</th><th class="num">Median green (s)</th><th class="num">Mean green (s)</th><th class="num">Mean red (s)</th></tr></thead>
+    <tbody>
+      <tr><td>D1, top left</td><td class="num">0.340</td><td class="num">29.0</td><td class="num">30.8</td><td class="num">48.4</td></tr>
+      <tr><td>D2, top right</td><td class="num">0.154</td><td class="num">16.0</td><td class="num">17.0</td><td class="num">62.2</td></tr>
+      <tr><td>D3, far right</td><td class="num">0.167</td><td class="num">17.1</td><td class="num">18.2</td><td class="num">61.0</td></tr>
+      <tr><td>D4, bottom</td><td class="num">0.115</td><td class="num">12.4</td><td class="num">13.2</td><td class="num">66.0</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<article class="prose text">
+  <p>The busiest approach gets the longest green, about 31 s on average, a good check that the optimiser behaves like a real junction. In the model, the optimised timings cut the rush-hour wait from 180 s to under 30 s.</p>
+</article>
+
+<nav class="next">
+  <a href="hydrogen-safety-controller.html"><small>Previous</small><b>&larr; Hydrogen safety controller</b></a>
+  <a class="r" href="durham-heart.html"><small>Back to the start</small><b>Durham Heart &rarr;</b></a>
+</nav>
+
+<footer class="wrap"><div class="foot"><span>&copy; 2026 Jamie Megoran</span><a href="mailto:jamie.megoran@outlook.com">jamie.megoran@outlook.com</a></div></footer>
+</body>
+</html>

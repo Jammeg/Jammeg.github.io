@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hydrogen lorry safety controller - Jamie Megoran</title>
+  <meta name="description" content="The controller board of a hydrogen leak safety module for a hydrogen-converted HGV engine: sensor input chain, two-layer safety logic, CAN and fail-safe outputs.">
+  <meta property="og:title" content="Hydrogen lorry safety controller">
+  <link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css?v=4">
+</head>
+<body>
+
+<nav class="nav" aria-label="Main">
+  <a href="../index.html#projects" aria-current="page">Projects</a>
+  <a href="../about.html">About</a>
+  <a class="cta" href="../index.html#contact">Contact</a>
+</nav>
+
+<header class="p-head wrap">
+  <a class="back" href="../index.html#projects">&larr; All projects</a>
+  <p class="status"><span></span>In progress: detailed design until March 2027</p>
+  <h1>Hydrogen lorry safety controller</h1>
+  <p class="lede">Our design group is converting a lorry's 12.9 litre diesel engine to run on hydrogen, as a kit that could be mass-produced. I own the safety controller: the board that watches for leaks and shuts the hydrogen off if anything goes wrong.</p>
+  <dl class="facts">
+    <div><dt>Role</dt><dd>Owner of electrical workstream 2: the safety controller</dd></div>
+    <div><dt>Team</dt><dd>Six-person second-year design group</dd></div>
+    <div><dt>Timeline</dt><dd>Oct 2026 - Mar 2027 (in progress)</dd></div>
+    <div><dt>Tools</dt><dd>System design, analogue front ends, CAN, functional safety, design matrices</dd></div>
+  </dl>
+</header>
+
+<div class="stats">
+  <div><b>8</b><span>analogue safety inputs</span></div>
+  <div><b>2</b><span>layers of safety logic</span></div>
+  <div><b>4</b><span>system states, fail-safe outputs</span></div>
+</div>
+
+<article class="prose text">
+  <h2>The project</h2>
+  <p>The kit converts a PACCAR MX-13 to hydrogen port fuel injection, with an MGU-K hybrid unit that recovers braking energy, and we are benchmarking it against a battery-electric lorry on cost, emissions and safety. Hydrogen leaks are hard to see and easy to ignite, so the safety module matters more than almost anything else on the vehicle. My board sits in the middle of it: it reads the sensors, decides whether the system is safe, and drives the valve, warnings and engine inhibit.</p>
+</article>
+
+<figure class="fig wide plain">
+  <svg viewBox="0 0 1000 470" role="img" aria-label="Block diagram of the safety controller: inputs, input bay, two-layer logic and outputs" font-family="DM Sans, Helvetica, Arial, sans-serif">
+    <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#111"/></marker></defs>
+    <rect width="1000" height="470" fill="#f4f4f2" rx="4"/>
+    <g font-size="12" fill="#9a9a9f" letter-spacing="1">
+      <text x="24" y="34">INPUTS</text><text x="226" y="34">INPUT BAY</text><text x="462" y="34">CONTROLLER (MCU)</text><text x="772" y="34">OUTPUTS</text>
+    </g>
+    <g stroke="#111" stroke-width="1.4" fill="#fff">
+      <rect x="24" y="52" width="160" height="48" rx="4"/>
+      <rect x="24" y="116" width="160" height="48" rx="4"/>
+      <rect x="24" y="180" width="160" height="48" rx="4"/>
+      <rect x="24" y="304" width="160" height="48" rx="4"/>
+      <rect x="226" y="52" width="190" height="176" rx="4" fill="#fafaf9"/>
+      <rect x="244" y="66" width="154" height="40" rx="4"/>
+      <rect x="244" y="122" width="154" height="40" rx="4"/>
+      <rect x="244" y="178" width="154" height="40" rx="4"/>
+      <rect x="226" y="304" width="190" height="48" rx="4"/>
+      <rect x="462" y="52" width="264" height="124" rx="4" fill="#111"/>
+      <rect x="462" y="232" width="264" height="120" rx="4" stroke-dasharray="5 4"/>
+      <rect x="772" y="52" width="204" height="48" rx="4"/>
+      <rect x="772" y="116" width="204" height="48" rx="4"/>
+      <rect x="772" y="180" width="204" height="48" rx="4"/>
+      <rect x="772" y="244" width="204" height="48" rx="4"/>
+      <rect x="462" y="398" width="264" height="48" rx="4" stroke-dasharray="5 4" fill="#fafaf9"/>
+    </g>
+    <g fill="none" stroke="#111" stroke-width="1.4">
+      <path d="M184 76H222M184 140H222M184 204H222M184 328H222" marker-end="url(#a)"/>
+      <path d="M321 106V118M321 162V174" marker-end="url(#a)"/>
+      <path d="M416 140H458M416 328H440V150H458" marker-end="url(#a)"/>
+      <path d="M594 232V180" marker-end="url(#a)"/>
+      <path d="M726 76H768M726 100H750V140H768M726 124H742V204H768M726 152H734V268H768" marker-end="url(#a)"/>
+      <path d="M594 398V356" marker-end="url(#a)"/>
+    </g>
+    <g font-size="15" fill="#111" text-anchor="middle">
+      <text x="104" y="81">6 &#215; H&#8322; sensors</text>
+      <text x="104" y="145">Tank pressure</text>
+      <text x="104" y="209">Tank temperature</text>
+      <text x="104" y="333">Crash signal (CAN)</text>
+      <text x="321" y="91">Differential amplifier</text>
+      <text x="321" y="147">12-bit ADC</text>
+      <text x="321" y="203">Digital filter</text>
+      <text x="321" y="333">CAN receive</text>
+      <text x="594" y="94" fill="#fff">Layer 1: safety logic</text>
+      <text x="594" y="116" fill="#cfcfcf" font-size="13">Normal, fault, warning, shutdown</text>
+      <text x="594" y="136" fill="#cfcfcf" font-size="13">hysteresis, persistence, zone voting</text>
+      <text x="594" y="276">Layer 2: sensor-health model</text>
+      <text x="594" y="298" fill="#6e6e73" font-size="13">Machine learning on all inputs together</text>
+      <text x="594" y="318" fill="#6e6e73" font-size="13">advisory only</text>
+      <text x="584" y="212" font-size="12" fill="#6e6e73" text-anchor="end">advice only</text>
+      <text x="874" y="74">H&#8322; shut-off valve</text><text x="874" y="92" font-size="12" fill="#6e6e73">energise to open</text>
+      <text x="874" y="145">Warning lamp and buzzer</text>
+      <text x="874" y="209">Engine inhibit</text>
+      <text x="874" y="273">CAN diagnostics to ECU</text>
+      <text x="594" y="427" font-size="14">24 V to 3.3 V / 5 V buck supply</text>
+    </g>
+  </svg>
+  <figcaption>Controller block diagram. The machine-learning layer can raise an alarm earlier but can never override the rule-based layer.</figcaption>
+</figure>
+
+<article class="prose text">
+  <h2>Reading the sensors</h2>
+  <p>Six hydrogen sensors, tank pressure and tank temperature come in as analogue voltages. Each passes through a differential amplifier to reject cable noise, a 12-bit ADC and a digital filter. A buck converter takes the lorry's 24 V down to 3.3 V and 5 V.</p>
+
+  <h2>Two layers of safety logic</h2>
+  <p><strong>Layer 1</strong> is rule-based so it can be checked by hand: set points below the UN R134 limits, hysteresis so it cannot chatter, a persistence check so one spike cannot trip it, voting between sensors in the same zone, and plausibility checks that tell a failed sensor from a real leak.</p>
+</article>
+
+<div class="text">
+  <table class="data">
+    <thead><tr><th>State</th><th>Condition</th><th>Valve</th><th>Warning</th><th>Engine</th></tr></thead>
+    <tbody>
+      <tr><td>Normal</td><td>Readings valid and below the warning set point</td><td>Held open</td><td>None</td><td>Running</td></tr>
+      <tr><td>Fault</td><td>Reading invalid, or sensors disagree</td><td>Held open</td><td>Yellow</td><td>Running</td></tr>
+      <tr><td>Warning</td><td>Reading above the warning set point</td><td>Held open</td><td>Red</td><td>Running</td></tr>
+      <tr><td>Shutdown</td><td>Above the trip set point, crash signal, or hold signal lost</td><td>Closed</td><td>Red and audible</td><td>Inhibited</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<article class="prose text">
+  <p><strong>Layer 2</strong> is a machine-learning model over all the inputs at once. It catches patterns no single limit would, such as tank pressure dipping while one hydrogen reading creeps up, each still inside its normal range. It is advisory only: it can make Layer 1 warn earlier but can never hold the valve open or override a trip.</p>
+
+  <h2>Fail-safe by design</h2>
+  <p>The crash signal arrives over CAN with a counter, checksum and timeout, so a lost or corrupted message counts as a fault. The valve is energise-to-open, so a dead board, a broken wire or a watchdog reset all close it.</p>
+
+  <h2>Choosing the hardware</h2>
+  <p>A weighted design matrix ruled out a safety PLC (too big) and relays alone (no CAN or smart layer). A safety-rated microcontroller edged a standard automotive one on functional safety, and I picked an NXP S32K3-series part: rated from -25 to 125 &deg;C, with safety documentation and internal monitoring built in.</p>
+</article>
+
+<div class="text">
+  <table class="data">
+    <thead><tr><th>Criterion</th><th class="num">Weight</th><th class="num">Standard MCU</th><th class="num">Safety MCU</th><th class="num">Safety PLC</th><th class="num">Relay only</th></tr></thead>
+    <tbody>
+      <tr><td>Functional safety support</td><td class="num">5</td><td class="num">3</td><td class="num">5</td><td class="num">5</td><td class="num">4</td></tr>
+      <tr><td>CAN and ADC channels</td><td class="num">4</td><td class="num">5</td><td class="num">5</td><td class="num">3</td><td class="num">1</td></tr>
+      <tr><td>Automotive temperature and robustness</td><td class="num">4</td><td class="num">5</td><td class="num">5</td><td class="num">2</td><td class="num">4</td></tr>
+      <tr><td>Can run the smart layer</td><td class="num">3</td><td class="num">4</td><td class="num">4</td><td class="num">2</td><td class="num">1</td></tr>
+      <tr><td>Cost</td><td class="num">3</td><td class="num">5</td><td class="num">3</td><td class="num">2</td><td class="num">5</td></tr>
+      <tr><td>Development effort</td><td class="num">3</td><td class="num">4</td><td class="num">3</td><td class="num">4</td><td class="num">3</td></tr>
+      <tr><td>Size</td><td class="num">2</td><td class="num">5</td><td class="num">5</td><td class="num">1</td><td class="num">3</td></tr>
+      <tr class="best"><td>Weighted total (out of 120)</td><td class="num"></td><td class="num">104</td><td class="num">105</td><td class="num">71</td><td class="num">73</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<article class="prose text">
+  <p>I presented this workstream and its risk matrix at our feasibility review on 1 December 2026. The board design comes next, and I will add it here as it develops.</p>
+</article>
+
+<nav class="next">
+  <a href="pipe-climbing-robot.html"><small>Previous</small><b>&larr; Pipe-climbing robot</b></a>
+  <a class="r" href="traffic-optimiser.html"><small>Next project</small><b>Traffic signal optimiser &rarr;</b></a>
+</nav>
+
+<footer class="wrap"><div class="foot"><span>&copy; 2026 Jamie Megoran</span><a href="mailto:jamie.megoran@outlook.com">jamie.megoran@outlook.com</a></div></footer>
+</body>
+</html>

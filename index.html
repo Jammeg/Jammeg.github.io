@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Jamie Megoran - Engineering portfolio</title>
+  <meta name="description" content="Jamie Megoran: MEng Engineering student at Durham University and Mechanical Lead of Durham Heart. Projects in artificial hearts, high-voltage ion thrusters, robotics and embedded electronics.">
+  <link rel="canonical" href="https://megoran.uk/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Jamie Megoran - Engineering portfolio">
+  <meta property="og:description" content="Artificial hearts, ion thrusters, climbing robots and hydrogen safety electronics. MEng Engineering, Durham University.">
+  <meta property="og:image" content="https://megoran.uk/img/dh-feature.jpg">
+  <meta property="og:url" content="https://megoran.uk/">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css?v=4">
+</head>
+<body>
+
+<nav class="nav" aria-label="Main">
+  <a href="#projects" aria-current="page">Projects</a>
+  <a href="about.html">About</a>
+  <a class="cta" href="#contact">Contact</a>
+</nav>
+
+<header class="hero wrap">
+  <img class="avatar" src="img/me.jpg" alt="Jamie Megoran" width="112" height="112">
+  <p class="name">Jamie Megoran</p>
+  <h1>Engineering student building <strong>artificial hearts</strong>, <strong>ion thrusters</strong> and <strong>climbing robots</strong>.</h1>
+  <p class="sub">MEng General Engineering at Durham University, specialising in electronic and electrical engineering. Mechanical Lead of Durham Heart.</p>
+  <div class="links">
+    <a class="btn" href="#projects">See projects</a>
+    <a class="btn ghost" href="https://www.linkedin.com/in/jamiemegoran" rel="noopener">LinkedIn</a>
+  </div>
+</header>
+
+<main>
+  <section id="projects" class="wrap">
+    <p class="hint">Click a project to read more.</p>
+
+    <div class="grid">
+      <a class="tile feature" href="projects/durham-heart.html">
+        <div class="tile-img"><img src="img/dh-feature.jpg" alt="Renders of DART, the current Durham Heart pump, from the front and from above" width="1800" height="900"></div>
+        <div class="tile-meta"><h3>Durham Heart</h3><span>2025 - now</span></div>
+        <p>A student-built total artificial heart. I lead the mechanical team; my magnetic alignment system won the 2026 Heart Hackathon challenge award.</p>
+      </a>
+
+      <a class="tile" href="projects/ion-thruster.html">
+        <div class="tile-img"><img src="img/ehd-assembly.jpg" alt="Render of the ion thruster: two ring electrodes on insulated posts" loading="lazy"></div>
+        <div class="tile-meta"><h3>25 kV ion thruster</h3><span>2026</span></div>
+        <p>An electrohydrodynamic thruster built at home: 5 g of thrust from 25 kV, measured on my own load-cell rig with C firmware.</p>
+      </a>
+
+      <a class="tile" href="projects/pipe-climbing-robot.html">
+        <div class="tile-img"><img src="img/pc-robot.jpg" alt="The finished pipe-climbing robot: laser-cut plywood discs around a central pipe" loading="lazy"></div>
+        <div class="tile-meta"><h3>Pipe-climbing robot</h3><span>2026</span></div>
+        <p>Project lead of a six-person team. Won the IMechE Design Challenge North East against 8 universities, plus Best Presentation and Best Poster.</p>
+      </a>
+
+      <a class="tile" href="projects/hydrogen-safety-controller.html">
+        <div class="tile-img" aria-hidden="false">
+          <svg viewBox="0 0 600 600" role="img" aria-label="Block diagram of the hydrogen safety controller" font-family="DM Sans, Helvetica, Arial, sans-serif">
+            <rect width="600" height="600" fill="#f4f4f2"/>
+            <defs><marker id="ta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#111"/></marker></defs>
+            <g fill="none" stroke="#111" stroke-width="1.6">
+              <rect x="60" y="92" width="150" height="56" rx="4" fill="#fff"/>
+              <rect x="60" y="164" width="150" height="56" rx="4" fill="#fff"/>
+              <rect x="60" y="236" width="150" height="56" rx="4" fill="#fff"/>
+              <rect x="60" y="380" width="150" height="56" rx="4" fill="#fff"/>
+              <rect x="262" y="92" width="150" height="200" rx="4" fill="#fff"/>
+              <rect x="262" y="380" width="150" height="56" rx="4" fill="#fff"/>
+              <rect x="440" y="92" width="110" height="128" rx="4" fill="#111"/>
+              <rect x="440" y="300" width="110" height="136" rx="4" fill="#fff" stroke-dasharray="5 4"/>
+              <path d="M210 120H258M210 192H258M210 264H258M210 408H258" marker-end="url(#ta)"/>
+              <path d="M412 192H436M412 408H426V200H436" marker-end="url(#ta)"/>
+              <path d="M495 300V224" marker-end="url(#ta)"/>
+            </g>
+            <g font-size="17" fill="#111" text-anchor="middle">
+              <text x="135" y="126">H&#8322; sensors</text>
+              <text x="135" y="198">Tank pressure</text>
+              <text x="135" y="270">Tank temp.</text>
+              <text x="135" y="414">Crash (CAN)</text>
+              <text x="337" y="180">Amplifier</text><text x="337" y="202">ADC</text><text x="337" y="224">Filter</text>
+              <text x="337" y="414">CAN receive</text>
+              <text x="495" y="152" fill="#fff">Safety</text><text x="495" y="174" fill="#fff">logic</text>
+              <text x="495" y="362">ML</text><text x="495" y="384">health</text>
+              <text x="300" y="520" font-size="15" fill="#6e6e73">Valve - warning - engine inhibit - diagnostics</text>
+            </g>
+          </svg>
+        </div>
+        <div class="tile-meta"><h3>Hydrogen lorry safety controller</h3><span>2026 - 27</span></div>
+        <p>My workstream in a six-person design project converting a lorry engine to hydrogen: the controller board that watches for leaks.</p>
+      </a>
+
+      <a class="tile" href="projects/traffic-optimiser.html">
+        <div class="tile-img"><img src="img/tr-detection.jpg" alt="Aerial video frame of a junction with detected vehicles and counting regions" loading="lazy"></div>
+        <div class="tile-meta"><h3>Traffic signal optimiser</h3><span>2025 - 26</span></div>
+        <p>Computer vision, particle swarm optimisation and Monte Carlo simulation to set the light timings at a real junction, cutting rush-hour waits from 180 s to under 30 s. Marked 100%.</p>
+      </a>
+    </div>
+
+    <div class="section-head" id="other" style="margin-top:88px">
+      <h2>Other work</h2>
+    </div>
+    <div class="list">
+      <a class="list-row" href="about.html#experience">
+        <h4>Hydrogen power unit commissioning, Siemens Energy</h4><span class="yr">2026</span>
+        <p>Summer placement commissioning four hydrogen power units for Geopura: inverter and fuel cell set-up, resistance checks and electrical fault finding.</p>
+      </a>
+      <div class="list-row">
+        <h4>LM4780 power amplifier in LTspice</h4><span class="yr">2026</span>
+        <p>Electronics coursework with two teammates: modelled a 2 &times; 60 W class-AB amplifier, swept amplitude, frequency and feedback to find its limits, then adapted it for a lower supply voltage.</p>
+      </div>
+      <div class="list-row">
+        <h4>Three-phase network analysis in Python</h4><span class="yr">2026 - 27</span>
+        <p>Electrical coursework: a phasor solver for a generator, two transmission lines and their loads, giving currents, power flows and the capacitor bank needed to correct the power factor.</p>
+      </div>
+      <div class="list-row">
+        <h4>Regression and reliability modelling in MATLAB</h4><span class="yr">2026 - 27</span>
+        <p>Maths coursework: twelve regression models of car fuel consumption from EPA data, and a Markov-chain simulation of generator reliability under different failure and repair modes.</p>
+      </div>
+      <div class="list-row">
+        <h4>Button debouncer in Verilog</h4><span class="yr">2026</span>
+        <p>A parameterised debouncer with a two-flip-flop synchroniser and a stability counter, verified against its own testbench in Icarus Verilog.</p>
+      </div>
+      <div class="list-row">
+        <h4>Custom FPV racing drone</h4><span class="yr">2024 - 25</span>
+        <p>Designed and built a racing drone with an 8:1 thrust-to-weight ratio and a top speed of about 150 km/h, then sealed and filtered it after water killed a motor.</p>
+      </div>
+      <a class="list-row" href="about.html#experience">
+        <h4>Wire spool jig for bridge inspections, AECOM</h4><span class="yr">2024</span>
+        <p>Redesigned a jig for East Coast railway bridge inspections in AutoCAD, cutting material and print time by 40%. The inspection team still use it.</p>
+      </a>
+    </div>
+  </section>
+
+  <section class="section wrap" id="what-i-do">
+    <div class="section-head">
+      <h2>What I do</h2>
+      <p>I like projects where the electronics and the mechanical design have to work together, and I like testing things properly.</p>
+    </div>
+    <div class="cols">
+      <div class="col">
+        <div class="num">01</div>
+        <h3>Electronics and embedded systems</h3>
+        <p>Circuit design in KiCad and LTspice, C/C++ firmware for sensors and test rigs, high-voltage measurement, and safety logic for hydrogen systems. Hands-on commissioning of inverters and fuel cells at Siemens Energy.</p>
+      </div>
+      <div class="col">
+        <div class="num">02</div>
+        <h3>Mechanical design and prototyping</h3>
+        <p>SolidWorks parts and assemblies with FEA, designed for the way they will be made: 3D printing, laser cutting, CNC milling, silicone moulding and electroplating.</p>
+      </div>
+      <div class="col">
+        <div class="num">03</div>
+        <h3>Leading teams and presenting</h3>
+        <p>I run a mechanical team of 40+ at Durham Heart, led the winning IMechE team, and have presented to 300+ researchers in Suzhou and lectured at Wuhan University.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section wrap" id="skills">
+    <div class="section-head">
+      <h2>Skill map</h2>
+      <p><span class="hint-wide">Hover over a project to see the skills it used, or over a skill to see where I used it.</span><span class="hint-narrow">Tap a project to see the skills it used.</span></p>
+    </div>
+    <div class="skillnet" id="skillnet"></div>
+    <div class="legend">
+      <span><i class="ln"></i> Main part of my work</span>
+      <span><i class="ln part"></i> Used, or done with the team</span>
+    </div>
+    <div class="more-skills">
+      <h3>Other skills and tools</h3>
+      <div class="more-grid">
+        <div><h4>Electronics</h4><p>Analogue and digital circuit design, signal processing, LTspice simulation, Verilog, oscilloscopes and data acquisition.</p></div>
+        <div><h4>CAD and drawing</h4><p>AutoCAD and Revit from my time at AECOM, alongside SolidWorks and KiCad. Resin printing as well as FDM.</p></div>
+        <div><h4>Working with people</h4><p>Project management, cross-functional teamwork and public speaking, including a lecture at Wuhan University.</p></div>
+        <div><h4>Foundations</h4><p>Civil, structural, mechanical, electrical and electronic engineering through Durham's General Engineering degree.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section wrap" id="experience">
+    <div class="section-head">
+      <h2>Experience</h2>
+      <p><a href="about.html">More on the About page</a></p>
+    </div>
+    <div class="rows">
+      <div class="row">
+        <div class="when">Nov 2026 - now</div>
+        <div><h3>Mechanical Lead <span>- Durham Heart</span></h3><p>Run the weekly sessions and coordinate a mechanical team of 40+ across design, mock-loop testing, membranes, biocompatibility and CFD. On the mechanical design team since October 2025.</p></div>
+      </div>
+      <div class="row">
+        <div class="when">Jun - Jul 2026</div>
+        <div><h3>Hydrogen Commissioning Intern <span>- Siemens Energy, Newcastle</span></h3><p>Commissioned hydrogen power units with Geopura, configuring inverters and fuel cells and fault-finding to deployment deadlines. Siemens offered to create a placement for me afterwards.</p></div>
+      </div>
+      <div class="row">
+        <div class="when">Jul - Aug 2024</div>
+        <div><h3>Engineering Intern <span>- AECOM, Newcastle</span></h3><p>Redesigned a wire spool jig for railway bridge inspections and built Revit models of historic bridges from archive drawings.</p></div>
+      </div>
+      <div class="row">
+        <div class="when">Jun 2024</div>
+        <div><h3>Project Lead <span>- Arup Design Programme, Leeds</span></h3><p>Led a team of six to win every practical and design stage of a design-and-build challenge against 11 teams.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section wrap" id="awards">
+    <div class="section-head"><h2>Awards</h2></div>
+    <div class="rows">
+      <div class="row"><div class="when">Oct 2026</div><div><h3>Best Addressed Challenge Statement <span>- Heart Hackathon, Suzhou</span></h3></div></div>
+      <div class="row"><div class="when">2026</div><div><h3>IMechE Design Challenge, North East winner <span>- against 8 universities, plus Best Presentation and Best Poster</span></h3></div></div>
+      <div class="row"><div class="when">2026</div><div><h3>Outstanding Achievement Award <span>- Durham Engineering, 83% first-year average</span></h3></div></div>
+      <div class="row"><div class="when">2026</div><div><h3>IMechE Conference Grant <span>- &pound;750 towards the Heart Hackathon trip</span></h3></div></div>
+      <div class="row"><div class="when">2024</div><div><h3>Arup Design Programme winner <span>- as project lead</span></h3></div></div>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap" id="contact">
+  <div class="contact">
+    <h2><strong>Get in touch.</strong> I'm always happy to talk about a project.</h2>
+    <div class="links">
+      <a class="btn" href="mailto:jamie.megoran@outlook.com">jamie.megoran@outlook.com</a>
+      <a class="btn ghost" href="https://www.linkedin.com/in/jamiemegoran" rel="noopener">LinkedIn</a>
+    </div>
+  </div>
+  <div class="foot"><span>&copy; 2026 Jamie Megoran</span><span>Durham and Newcastle, UK</span></div>
+</footer>
+
+<script src="js/main.js?v=4"></script>
+</body>
+</html>

@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>25 kV ion thruster - Jamie Megoran</title>
+  <meta name="description" content="A 25 kV electrohydrodynamic (ion wind) thruster built at home, with a load-cell thrust stand, high-voltage divider and C firmware.">
+  <meta property="og:title" content="25 kV ion thruster">
+  <meta property="og:image" content="https://megoran.uk/img/ehd-assembly.jpg">
+  <link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css?v=4">
+</head>
+<body>
+
+<nav class="nav" aria-label="Main">
+  <a href="../index.html#projects" aria-current="page">Projects</a>
+  <a href="../about.html">About</a>
+  <a class="cta" href="../index.html#contact">Contact</a>
+</nav>
+
+<header class="p-head wrap">
+  <a class="back" href="../index.html#projects">&larr; All projects</a>
+  <h1>25 kV ion thruster</h1>
+  <p class="lede">A thruster with no moving parts. A high voltage between two electrodes ionises the air and drags it along as an ionic wind. I designed and built it at home over the summer, along with the rig to measure how well it works.</p>
+  <dl class="facts">
+    <div><dt>Type</dt><dd>Personal project, self-taught</dd></div>
+    <div><dt>Team</dt><dd>Just me</dd></div>
+    <div><dt>Timeline</dt><dd>Summer 2026</dd></div>
+    <div><dt>Tools</dt><dd>SolidWorks, KiCad, C/C++ (Arduino), 3D printing, electroplating</dd></div>
+  </dl>
+</header>
+
+<figure class="fig narrow">
+  <img src="../img/ehd-assembly.jpg" alt="Render of the thruster: two ring electrodes on insulated posts" width="1200" height="1200">
+  <figcaption>The thruster redrawn in CAD after the one I built: a sharp emitter ring and a wider collector ring on insulated posts.</figcaption>
+</figure>
+
+<div class="stats">
+  <div><b>25 kV</b><span>across the electrodes</span></div>
+  <div><b>5 g</b><span>of thrust</span></div>
+  <div><b>~3%</b><span>electrical to kinetic efficiency</span></div>
+</div>
+
+<article class="prose text">
+  <h2>How it works</h2>
+  <p>An electrohydrodynamic (EHD) thruster puts tens of kilovolts between a thin emitter and a larger collector. The field around the emitter is strong enough to ionise the air. The ions accelerate towards the collector and collide with neutral air molecules on the way, pushing them along. The result is a steady ionic wind and a small thrust, with nothing moving except the air.</p>
+  <p>The thrust is tiny and the efficiency depends heavily on electrode shape and spacing, so the interesting part is measuring it properly: the real thrust and the real electrical power going in.</p>
+
+  <h2>Electrodes</h2>
+  <p>I designed the electrodes and their mount in SolidWorks and printed them, then made the printed parts conductive by chemical electroplating. That let me try different ring sizes and gaps quickly without machining metal. I changed the electrode geometry between prints to get more thrust for the same voltage.</p>
+
+  <h2>Measuring thrust and power</h2>
+  <p>The thruster sits on a load cell in a printed holder. An HX711 24-bit ADC reads the load cell and an Arduino turns it into grams of thrust. For power, the high-voltage side has a divider made of three 1 G&Omega; resistors over 1 k&Omega;, which brings tens of kilovolts down to a few millivolts that an amplifier can bring up to the Arduino's range. A 1 k&Omega; resistor on the collector side gives the current. Voltage times current gives the power actually used, and thrust over power gives the efficiency. The final version gives 5 g of thrust at about 3% electrical-to-kinetic efficiency.</p>
+</article>
+
+<figure class="fig wide plain">
+  <svg viewBox="0 0 1000 470" role="img" aria-label="Schematic of the thruster power supply and measurement circuit" font-family="DM Sans, Helvetica, Arial, sans-serif">
+  <rect width="1000" height="470" fill="#f4f4f2" rx="4"/>
+  <g fill="none" stroke="#111" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round">
+  <circle cx="70" cy="112" r="18"/>
+  <text x="70" y="106" font-size="14" fill="#111" text-anchor="middle" stroke="none">+</text>
+  <text x="70" y="124" font-size="14" fill="#111" text-anchor="middle" stroke="none">&#8722;</text>
+  <text x="96" y="108" font-size="12" fill="#6e6e73" text-anchor="start" stroke="none">J1</text>
+  <text x="96" y="124" font-size="13" fill="#111" text-anchor="start" stroke="none">Bench supply</text>
+  <path d="M70 94L70 70L118 70"/>
+  <path d="M70 130L70 150"/>
+  <path d="M70 150V158M59 158H81M63 162H77M67 166H73"/>
+  <circle cx="122" cy="70" r="3.2"/><circle cx="164" cy="70" r="3.2"/>
+  <path d="M124 68L160 52"/>
+  <text x="143" y="42" font-size="12" fill="#6e6e73" text-anchor="middle" stroke="none">SW1</text>
+  <path d="M167 70L210 70"/>
+  <rect x="210" y="44" width="128" height="80" rx="3" fill="#fff"/>
+  <text x="274" y="78" font-size="14" fill="#111" text-anchor="middle" stroke="none">HV converter</text>
+  <text x="274" y="97" font-size="12" fill="#6e6e73" text-anchor="middle" stroke="none">0 to 25 kV DC</text>
+  <text x="274" y="36" font-size="12" fill="#6e6e73" text-anchor="middle" stroke="none">U1</text>
+  <path d="M274 124L274 150"/>
+  <path d="M274 150V158M263 158H285M267 162H281M271 166H277"/>
+  <path d="M338 70L600 70"/>
+  <circle cx="470" cy="70" r="3.2" fill="#111"/>
+  <text x="400" y="62" font-size="12" fill="#6e6e73" text-anchor="middle" stroke="none">HV+</text>
+  <rect x="582" y="28" width="164" height="94" rx="6" stroke-dasharray="4 4" stroke="#9a9a9f"/>
+  <text x="664" y="20" font-size="12" fill="#6e6e73" text-anchor="middle" stroke="none">U2  Thruster</text>
+  <ellipse cx="612" cy="70" rx="4" ry="24"/>
+  <ellipse cx="704" cy="70" rx="10" ry="32" stroke-width="3"/>
+  <path d="M626 56H684" stroke="#9a9a9f" stroke-dasharray="3 4"/><path d="M680 52L686 56L680 60" stroke="#9a9a9f"/>
+  <path d="M626 70H684" stroke="#9a9a9f" stroke-dasharray="3 4"/><path d="M680 66L686 70L680 74" stroke="#9a9a9f"/>
+  <path d="M626 84H684" stroke="#9a9a9f" stroke-dasharray="3 4"/><path d="M680 80L686 84L680 88" stroke="#9a9a9f"/>
+  <path d="M600 70L608 70"/>
+  <text x="612" y="112" font-size="11" fill="#6e6e73" text-anchor="middle" stroke="none">emitter</text>
+  <text x="704" y="115" font-size="11" fill="#6e6e73" text-anchor="middle" stroke="none">collector</text>
+  <text x="655" y="47" font-size="11" fill="#6e6e73" text-anchor="middle" stroke="none">ionic wind</text>
+  <path d="M714 70L800 70L800 150"/>
+  <circle cx="800" cy="150" r="3.2" fill="#111"/>
+  <path d="M800 150L800 158L807 163.3L793 174.0L807 184.7L793 195.3L807 206.0L793 216.7L800 222L800 230"/>
+  <text x="814" y="188.0" font-size="12" fill="#6e6e73" text-anchor="start" stroke="none">R_s</text>
+  <text x="814" y="203.0" font-size="13" fill="#111" text-anchor="start" stroke="none">1 k&#937;</text>
+  <path d="M800 230L800 250"/>
+  <path d="M800 250V258M789 258H811M793 262H807M797 266H803"/>
+  <path d="M800 150L848 150"/>
+  <path fill="#fff" d="M848.0 150L855.0 141L907.4 141L907.4 159L855.0 159Z"/>
+  <text x="881.2" y="154" font-size="11" fill="#111" text-anchor="middle" stroke="none">I_SENSE</text>
+  <path d="M470 70L470 90"/>
+  <path d="M470 90L470 98L477 100.8L463 106.5L477 112.2L463 117.8L477 123.5L463 129.2L470 132L470 140"/>
+  <text x="456" y="113.0" font-size="12" fill="#6e6e73" text-anchor="end" stroke="none">R2</text>
+  <text x="456" y="128.0" font-size="13" fill="#111" text-anchor="end" stroke="none">1 G&#937;</text>
+  <path d="M470 140L470 148L477 150.8L463 156.5L477 162.2L463 167.8L477 173.5L463 179.2L470 182L470 190"/>
+  <text x="456" y="163.0" font-size="12" fill="#6e6e73" text-anchor="end" stroke="none">R3</text>
+  <text x="456" y="178.0" font-size="13" fill="#111" text-anchor="end" stroke="none">1 G&#937;</text>
+  <path d="M470 190L470 198L477 200.8L463 206.5L477 212.2L463 217.8L477 223.5L463 229.2L470 232L470 240"/>
+  <text x="456" y="213.0" font-size="12" fill="#6e6e73" text-anchor="end" stroke="none">R4</text>
+  <text x="456" y="228.0" font-size="13" fill="#111" text-anchor="end" stroke="none">1 G&#937;</text>
+  <circle cx="470" cy="260" r="3.2" fill="#111"/>
+  <path d="M470 240L470 260"/>
+  <path d="M470 260L470 268L477 272.5L463 281.5L477 290.5L463 299.5L477 308.5L463 317.5L470 322L470 330"/>
+  <text x="456" y="293.0" font-size="12" fill="#6e6e73" text-anchor="end" stroke="none">R_div</text>
+  <text x="456" y="308.0" font-size="13" fill="#111" text-anchor="end" stroke="none">1 k&#937;</text>
+  <path d="M470 330L470 348"/>
+  <path d="M470 348V356M459 356H481M463 360H477M467 364H473"/>
+  <path d="M560 228V302L630 265Z" fill="#fff"/>
+  <text x="568" y="252" font-size="13" fill="#111" text-anchor="start" stroke="none">+</text>
+  <text x="568" y="288" font-size="13" fill="#111" text-anchor="start" stroke="none">&#8722;</text>
+  <path d="M470 260L520 260L520 248L560 248"/>
+  <path d="M560 284L540 284L540 340"/>
+  <circle cx="540" cy="340" r="3.2" fill="#111"/>
+  <path d="M540 340L548 340L555.8 347L571.5 333L587.2 347L602.8 333L618.5 347L634.2 333L642 340L650 340"/>
+  <text x="595.0" y="326" font-size="12" fill="#6e6e73" text-anchor="middle" stroke="none">R_f</text>
+  <path d="M650 340L650 265"/>
+  <circle cx="650" cy="265" r="3.2" fill="#111"/>
+  <path d="M630 265L690 265"/>
+  <path fill="#fff" d="M690.0 265L697.0 256L749.4 256L749.4 274L697.0 274Z"/>
+  <text x="723.2" y="269" font-size="11" fill="#111" text-anchor="middle" stroke="none">V_SENSE</text>
+  <path d="M540 340L540 348L547 351.7L533 359.0L547 366.3L533 373.7L547 381.0L533 388.3L540 392L540 400"/>
+  <text x="526" y="368.0" font-size="12" fill="#6e6e73" text-anchor="end" stroke="none">R_g</text>
+  <path d="M540 400L540 410"/>
+  <path d="M540 410V418M529 418H551M533 422H547M537 426H543"/>
+  <text x="595" y="222" font-size="11" fill="#6e6e73" text-anchor="middle" stroke="none">amplifier</text>
+  <rect x="742" y="330" width="96" height="110" rx="3" fill="#fff"/>
+  <text x="790" y="322" font-size="12" fill="#6e6e73" text-anchor="middle" stroke="none">HX711, 24-bit ADC</text>
+  <text x="750" y="366" font-size="11" fill="#111" text-anchor="start" stroke="none">DT</text>
+  <text x="750" y="404" font-size="11" fill="#111" text-anchor="start" stroke="none">SCK</text>
+  <text x="830" y="350" font-size="11" fill="#111" text-anchor="end" stroke="none">E+</text>
+  <text x="830" y="376" font-size="11" fill="#111" text-anchor="end" stroke="none">A+</text>
+  <text x="830" y="402" font-size="11" fill="#111" text-anchor="end" stroke="none">A&#8722;</text>
+  <text x="830" y="428" font-size="11" fill="#111" text-anchor="end" stroke="none">E&#8722;</text>
+  <path d="M742 362L712 362"/>
+  <path fill="#fff" d="M712.0 362L705.0 353L667.0 353L667.0 371L705.0 371Z"/>
+  <text x="686.0" y="366" font-size="11" fill="#111" text-anchor="middle" stroke="none">HX_DT</text>
+  <path d="M742 400L712 400"/>
+  <path fill="#fff" d="M712.0 400L705.0 391L659.8 391L659.8 409L705.0 409Z"/>
+  <text x="682.4" y="404" font-size="11" fill="#111" text-anchor="middle" stroke="none">HX_SCK</text>
+  <path d="M920 340L874 386"/>
+  <rect x="886.0" y="358.5" width="22" height="9" fill="#fff" transform="rotate(-45 897.0 363.0)"/>
+  <path d="M920 340L966 386"/>
+  <rect x="932.0" y="358.5" width="22" height="9" fill="#fff" transform="rotate(45 943.0 363.0)"/>
+  <path d="M920 432L874 386"/>
+  <rect x="886.0" y="404.5" width="22" height="9" fill="#fff" transform="rotate(45 897.0 409.0)"/>
+  <path d="M920 432L966 386"/>
+  <rect x="932.0" y="404.5" width="22" height="9" fill="#fff" transform="rotate(-45 943.0 409.0)"/>
+  <circle cx="920" cy="340" r="3.2" fill="#111"/>
+  <circle cx="920" cy="432" r="3.2" fill="#111"/>
+  <circle cx="874" cy="386" r="3.2" fill="#111"/>
+  <circle cx="966" cy="386" r="3.2" fill="#111"/>
+  <path d="M838 346L856 346L856 326L920 326L920 340"/>
+  <path d="M838 424L856 424L856 450L920 450L920 432"/>
+  <path d="M838 372L868 372L868 386L874 386"/>
+  <path d="M838 398L848 398L848 462L982 462L982 386L966 386"/>
+  <text x="920" y="316" font-size="12" fill="#6e6e73" text-anchor="middle" stroke="none">Load cell</text>
+  <rect x="40" y="232" width="150" height="208" rx="3" fill="#fff"/>
+  <text x="115" y="224" font-size="12" fill="#6e6e73" text-anchor="middle" stroke="none">A2  Arduino Uno</text>
+  <text x="56" y="340" font-size="11" fill="#6e6e73" text-anchor="start" stroke="none">C firmware</text>
+  <text x="182" y="266" font-size="11" fill="#111" text-anchor="end" stroke="none">A0</text>
+  <text x="182" y="294" font-size="11" fill="#111" text-anchor="end" stroke="none">A1</text>
+  <text x="182" y="372" font-size="11" fill="#111" text-anchor="end" stroke="none">D7</text>
+  <text x="182" y="398" font-size="11" fill="#111" text-anchor="end" stroke="none">D8</text>
+  <text x="182" y="426" font-size="11" fill="#111" text-anchor="end" stroke="none">D13</text>
+  <path d="M190 262L212 262"/>
+  <path fill="#fff" d="M212.0 262L219.0 253L271.4 253L271.4 271L219.0 271Z"/>
+  <text x="245.2" y="266" font-size="11" fill="#111" text-anchor="middle" stroke="none">V_SENSE</text>
+  <path d="M190 290L212 290"/>
+  <path fill="#fff" d="M212.0 290L219.0 281L271.4 281L271.4 299L219.0 299Z"/>
+  <text x="245.2" y="294" font-size="11" fill="#111" text-anchor="middle" stroke="none">I_SENSE</text>
+  <path d="M190 368L212 368"/>
+  <path fill="#fff" d="M212.0 368L219.0 359L257.0 359L257.0 377L219.0 377Z"/>
+  <text x="238.0" y="372" font-size="11" fill="#111" text-anchor="middle" stroke="none">HX_DT</text>
+  <path d="M190 394L212 394"/>
+  <path fill="#fff" d="M212.0 394L219.0 385L264.2 385L264.2 403L219.0 403Z"/>
+  <text x="241.6" y="398" font-size="11" fill="#111" text-anchor="middle" stroke="none">HX_SCK</text>
+  <path d="M190 422L226 422"/>
+  <path d="M226 422L234 422L238.5 429L247.5 415L256.5 429L265.5 415L274.5 429L283.5 415L288 422L296 422"/>
+  <path d="M296 422L318 422"/>
+  <path d="M318 410V434L338 422Z" fill="#fff"/><path d="M338 410V434"/>
+  <path d="M326 404L334 396M331 396H334V399M334 408L342 400M339 400H342V403" stroke-width="1.2"/>
+  <text x="328" y="450" font-size="12" fill="#6e6e73" text-anchor="middle" stroke="none">D1</text>
+  <path d="M338 422L360 422L360 430"/>
+  <path d="M360 430V438M349 438H371M353 442H367M357 446H363"/>
+  <text x="261" y="446" font-size="12" fill="#111" text-anchor="middle" stroke="none">R1  1 k&#937;</text>
+  </g></svg>
+  <figcaption>The circuit, redrawn from my KiCad sheet: the HV converter and thruster on top, the 3 G&Omega; divider and amplifier for voltage, a 1 k&Omega; resistor for collector current, and the HX711 reading the load cell.</figcaption>
+</figure>
+
+<article class="prose text">
+  <h2>Firmware: getting a clean reading</h2>
+  <p>Two things spoil the reading. The high-voltage supply puts noise and large spikes on the load cell, and the load cell creeps as it warms up, so the zero drifts during a run. Each reading is a trimmed mean of 20 samples: sort them, drop the top and bottom quarter, average the rest, so the spikes never reach the result. For creep, the stand warms up for 20 minutes, tares, then logs the unloaded reading for three minutes and fits a straight line to it. That slope is taken back out of every reading once the HV is on.</p>
+<pre class="code"><span class="c">// Trimmed mean: the HV spikes land in the tails and get thrown away</span>
+int trim = N / 4;
+float total = 0;
+<span class="k">for</span> (int i = trim; i &lt; N - trim; i++) total += readings[i];
+<span class="k">return</span> total / (N - 2 * trim);
+
+<span class="c">// Thermal creep: least-squares slope of the unloaded zero after taring</span>
+driftRate = (n * sTW - sT * sW) / (n * sTT - sT * sT);
+
+<span class="c">// In the loop, take the creep back out</span>
+float thrust = raw - driftRate * t;
+Serial.print(<span class="k">"Weight_g:"</span>); Serial.println(thrust, 3);</pre>
+</article>
+
+<nav class="next">
+  <a href="durham-heart.html"><small>Previous</small><b>&larr; Durham Heart</b></a>
+  <a class="r" href="pipe-climbing-robot.html"><small>Next project</small><b>Pipe-climbing robot &rarr;</b></a>
+</nav>
+
+<footer class="wrap"><div class="foot"><span>&copy; 2026 Jamie Megoran</span><a href="mailto:jamie.megoran@outlook.com">jamie.megoran@outlook.com</a></div></footer>
+</body>
+</html>

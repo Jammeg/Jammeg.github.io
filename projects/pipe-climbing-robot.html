@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pipe-climbing robot, IMechE Design Challenge winner - Jamie Megoran</title>
+  <meta name="description" content="Project lead of the six-person Durham team that won the IMechE Design Challenge North East 2026 with a sub-1 kg pipe-climbing robot, plus Best Presentation and Best Poster.">
+  <meta property="og:title" content="Pipe-climbing robot - IMechE Design Challenge winner">
+  <meta property="og:image" content="https://megoran.uk/img/pc-robot.jpg">
+  <link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css?v=4">
+</head>
+<body>
+
+<nav class="nav" aria-label="Main">
+  <a href="../index.html#projects" aria-current="page">Projects</a>
+  <a href="../about.html">About</a>
+  <a class="cta" href="../index.html#contact">Contact</a>
+</nav>
+
+<header class="p-head wrap">
+  <a class="back" href="../index.html#projects">&larr; All projects</a>
+  <h1>Pipe-climbing robot</h1>
+  <p class="lede">A robot that climbs a 2.2 m copper pipe, holds at the top and drops a chain on the way back down. I led the six-person team that won the IMechE Design Challenge for the North East, along with Best Presentation and Best Poster.</p>
+  <dl class="facts">
+    <div><dt>Role</dt><dd>Project lead; wheels, weight and motor sizing</dd></div>
+    <div><dt>Team</dt><dd>Six first-year Durham engineers</dd></div>
+    <div><dt>Timeline</dt><dd>2026</dd></div>
+    <div><dt>Tools</dt><dd>SolidWorks, MATLAB, laser cutting, CNC-milled PCB, 3D printing</dd></div>
+  </dl>
+</header>
+
+<figure class="fig wide">
+  <img src="../img/pc-robot.jpg" alt="The finished robot: stacked plywood discs with the motor, battery and circuit board between them" width="1600" height="1200">
+  <figcaption>The final robot.</figcaption>
+</figure>
+
+<div class="stats">
+  <div><b>1st</b><span>of 8 universities in the North East</span></div>
+  <div><b>850 g</b><span>final weight, limit 1 kg</span></div>
+  <div><b>~1 m/s</b><span>climbing speed</span></div>
+</div>
+
+<article class="prose text">
+  <h2>The brief</h2>
+  <p>Climb a 2.2 m vertical copper pipe, 22 mm across, and come back down, all under 1 kg. Points came from holding the start position hands-free, holding against the top barrier with a light and buzzer going, and dropping a chain within 400 to 900 mm of the base.</p>
+
+  <h2>Design</h2>
+  <p>A stack of laser-cut discs around the pipe made it quick to change things between tests. Springs never gave the wheels enough grip, so we moved to a nut-tightened clamp, and one high-torque motor beat two on weight. I designed the final driving wheel, with a metal insert so the shaft cannot slip, and V-shaped guide wheels that touch the pipe at as few points as possible.</p>
+</article>
+
+<div class="fig-row two crop">
+  <figure><img src="../img/pc-render.jpg" alt="Render of the robot clamped around the copper pipe, with plywood discs and V-shaped guide wheels" loading="lazy"><figcaption>Render of the final design on the pipe.</figcaption></figure>
+  <figure><img src="../img/pc-drive.jpg" alt="Render of the drive unit: driving wheel with a black tyre, motor mount and runners" loading="lazy"><figcaption>The drive unit from the final CAD: my driving wheel, the motor mount and the runners.</figcaption></figure>
+</div>
+
+<article class="prose text">
+  <h2>Sizing the motor and wheel</h2>
+  <p>I wrote a MATLAB script to compare motors before we bought anything. For a given motor, wheel radius and robot mass it works out the torque needed, the operating point on the motor curve, the climb speed and the factor of safety. Sweeping the wheel radius finds the fastest wheel for each mass, and shows how much every gram we cut was worth.</p>
+</article>
+
+<figure class="fig mid plain">
+  <img src="../img/pc-matlab.png" alt="Two MATLAB-style plots: required torque and relative climb speed against wheel radius for three robot masses, with the optimum wheel marked on each curve" width="1400" height="1000" loading="lazy">
+  <figcaption>From my MATLAB model: required torque (top) and climb speed (bottom) against wheel radius for three robot masses. Dots mark the fastest wheel for each mass; squares are our 37.5 mm wheel.</figcaption>
+</figure>
+
+<article class="prose text">
+  <h2>Cutting the weight</h2>
+  <p>The first full build weighed 1350 g, with four circuit boards, three switches and unreliable electronics. I led the redesign: one battery mount with better weight distribution, every circuit on one board and two SPDT switches, which took the final robot to 850 g. There is no microcontroller: the timing for the top hold, light and buzzer is analogue logic around a 555 timer, on a double-sided board the team designed in KiCad and milled on a Carvera CNC.</p>
+</article>
+
+<figure class="fig mid">
+  <img src="../img/pc-pcb-3d.jpg" alt="3D view of the robot's control board with a 555 timer, relays, buzzer and capacitors" loading="lazy">
+  <figcaption>The team's control board in KiCad: all the timing is analogue, with no microcontroller.</figcaption>
+</figure>
+
+<article class="prose text">
+  <h2>Result</h2>
+  <p>We won the North East round of the IMechE Design Challenge against teams from 8 universities, and took Best Presentation and Best Poster as well. On the day it climbed at about 1 m/s, faster than any other team's robot.</p>
+</article>
+
+<figure class="fig wide">
+  <img src="../img/pc-team.jpg" alt="Our six-person team and two others, holding the IMechE trophy in front of the copper test pipes" width="1500" height="682" loading="lazy">
+  <figcaption>Our team with the trophy at the North East final, in front of the test pipes.</figcaption>
+</figure>
+
+<nav class="next">
+  <a href="ion-thruster.html"><small>Previous</small><b>&larr; 25 kV ion thruster</b></a>
+  <a class="r" href="hydrogen-safety-controller.html"><small>Next project</small><b>Hydrogen safety controller &rarr;</b></a>
+</nav>
+
+<footer class="wrap"><div class="foot"><span>&copy; 2026 Jamie Megoran</span><a href="mailto:jamie.megoran@outlook.com">jamie.megoran@outlook.com</a></div></footer>
+</body>
+</html>

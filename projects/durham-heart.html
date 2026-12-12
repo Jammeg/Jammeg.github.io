@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Durham Heart: total artificial heart - Jamie Megoran</title>
+  <meta name="description" content="Mechanical design of Durham Heart, a student-built total artificial heart. Passive magnetic alignment cut pump power by about 60% and won the 2026 Heart Hackathon challenge award.">
+  <meta property="og:title" content="Durham Heart: total artificial heart">
+  <meta property="og:image" content="https://megoran.uk/img/dh-hero.jpg">
+  <link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css?v=4">
+</head>
+<body>
+
+<nav class="nav" aria-label="Main">
+  <a href="../index.html#projects" aria-current="page">Projects</a>
+  <a href="../about.html">About</a>
+  <a class="cta" href="../index.html#contact">Contact</a>
+</nav>
+
+<header class="p-head wrap">
+  <a class="back" href="../index.html#projects">&larr; All projects</a>
+  <h1>Durham Heart</h1>
+  <p class="lede">A student team designing a total artificial heart: a pump that replaces both ventricles. I lead the mechanical team, and the passive magnetic alignment system I designed won the challenge award at the 2026 Heart Hackathon.</p>
+  <p class="ext"><a href="https://www.durham.ac.uk/departments/academic/engineering/undergraduate-study/durham-heart/" target="_blank" rel="noopener">Durham Heart at Durham University &#8599;</a></p>
+  <dl class="facts">
+    <div><dt>Role</dt><dd>Mechanical Lead (Nov 2026 -)<br>Mechanical design team (2025 - 26)</dd></div>
+    <div><dt>Team</dt><dd>Mechanical team of 40+, with PhD researchers</dd></div>
+    <div><dt>Timeline</dt><dd>Oct 2025 - present</dd></div>
+    <div><dt>Tools</dt><dd>SolidWorks, FEA, 3D printing, silicone moulding, mock-loop testing</dd></div>
+  </dl>
+</header>
+
+<figure class="fig narrow">
+  <img src="../img/dh-hero.jpg" alt="Render of DART, the current two-chamber pump, with a port for each inlet and outlet on top" width="1200" height="1200">
+  <figcaption>DART, the design we are building now (CAD version 0.20).</figcaption>
+</figure>
+
+<div class="stats">
+  <div><b>~60%</b><span>less pump power from magnetic alignment</span></div>
+  <div><b>3.1 L/min</b><span>bench flow at only 40 beats per minute</span></div>
+  <div><b>300+</b><span>researchers at the Heart Hackathon, Suzhou</span></div>
+</div>
+
+<article class="prose text">
+  <h2>The project</h2>
+  <p>Durham Heart is a student team at Durham University building a total artificial heart for patients waiting for a transplant. The pump is our own novel pulsatile design, so I have kept the details of how it works off this page.</p>
+</article>
+
+<article class="prose text">
+  <h2>Magnetic alignment</h2>
+  <p>The 2026 Heart Hackathon set a challenge statement: how can your implantable device be more power efficient? Friction inside the pump was wasting energy and making the power draw uneven through each beat, and any energy lost inside the body ends up as heat in the patient.</p>
+  <p>I designed a passive magnetic alignment system to fix this. Slotted bars of magnets in the casing walls repel magnets in the moving parts and hold them central, so they no longer rub. It has no electronics and no extra failure points, and it left the pump's geometry and performance unchanged. In testing it cut the power the pump needed by about 60% (up to 65% depending on beat rate). I took it from first idea to a working part over the summer of 2026.</p>
+</article>
+
+<figure class="fig narrow">
+  <img src="../img/dh-magnets.jpg" alt="Render of the magnetic alignment version, slightly exploded, with orange magnet bars lifted out of slots in the dark casing" width="1200" height="1200" loading="lazy">
+  <figcaption>The magnetic alignment version (v16, October 2026), slightly exploded: the magnet bars slot into the casing walls.</figcaption>
+</figure>
+
+<article class="prose text">
+  <p class="note">Durham Heart won <strong>Best Addressed Challenge Statement</strong> at the Heart Hackathon in Suzhou, China (October 2026), one of 16 teams from five continents.</p>
+
+  <h2>Testing</h2>
+  <p>We test the pump on a mock circulatory loop of tubing, a reservoir and a flow sensor. In early bench tests it moved 3.1 litres per minute at only 40 beats per minute, about 78 ml per beat. At a resting heart rate of 70 beats per minute that scales to around 5.4 litres per minute with a stronger motor, above the 5 litres a resting adult heart pumps.</p>
+</article>
+
+<figure class="fig mid">
+  <img src="../img/dh-mockloop.jpg" alt="Hands wiring the motor of the printed pump, which is connected to the tubing of a mock circulatory loop" loading="lazy">
+  <figcaption>Setting the pump up on the mock loop.</figcaption>
+</figure>
+
+<article class="prose text">
+  <h2>Wireless power</h2>
+  <p>I worked on the team's transcutaneous energy transfer (TET) system, which sends power through the skin between two coils so that no wire has to cross it. We raised the efficiency through 1 cm of tissue from 15% to 40%.</p>
+</article>
+
+<div class="fig-row two crop wide-ratio">
+  <figure><img src="../img/dh-tet-circuit.jpg" alt="Annotated test board for wireless power transfer with inverter, rectifier and coil" loading="lazy"><figcaption>TET test circuit: inverter, coils, rectifier and regulator.</figcaption></figure>
+  <figure><img src="../img/dh-power-bench.jpg" alt="Bench test with a power supply, multimeter, a copper spiral coil and a small motor" loading="lazy"><figcaption>Testing the link on the bench.</figcaption></figure>
+</div>
+
+<article class="prose text">
+  <h2>DART, the next design</h2>
+  <p>DART moves the motor inside the device and adds sensors, so we can measure what happens inside the pump and not only at the loop. It is a fully parametric SolidWorks model driven by named global variables: change a chamber volume or a wall thickness and every part updates.</p>
+</article>
+
+<div class="fig-row two crop">
+  <figure><img class="contain" src="../img/dh-dart-top.jpg" alt="Render of DART from above, showing two ports on each chamber" loading="lazy"><figcaption>An inlet and an outlet on each chamber.</figcaption></figure>
+  <figure><img class="contain" src="../img/dh-dart-back.jpg" alt="Render of DART from the back, with a dark middle section between the two chambers" loading="lazy"><figcaption>The motor sits in the middle section.</figcaption></figure>
+</div>
+
+<article class="prose text">
+  <h2>Leading the team</h2>
+  <p>Since November 2026 I have been Mechanical Lead for a team of 40+. I run the weekly sessions and split the work across design, mock-loop testing, membranes, biocompatibility and CFD.</p>
+  <ul>
+    <li>Answered the judging panel's technical questions at the Heart Hackathon in Suzhou, in front of 300+ researchers, surgeons and engineers.</li>
+    <li>Lectured on the mechanical design at Wuhan University (ISMCS 2026).</li>
+    <li>Won a &pound;750 IMechE Conference Grant towards the trip.</li>
+  </ul>
+</article>
+
+<nav class="next">
+  <a href="../index.html#projects"><small>Back</small><b>All projects</b></a>
+  <a class="r" href="ion-thruster.html"><small>Next project</small><b>25 kV ion thruster &rarr;</b></a>
+</nav>
+
+<footer class="wrap"><div class="foot"><span>&copy; 2026 Jamie Megoran</span><a href="mailto:jamie.megoran@outlook.com">jamie.megoran@outlook.com</a></div></footer>
+</body>
+</html>
