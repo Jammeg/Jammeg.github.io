@@ -153,42 +153,42 @@ h1, h2, h3, h4 { font-weight: 500; letter-spacing: -0.02em; line-height: 1.15; m
 .skillnet .pills button:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
 .skillnet .pill-link { display: block; text-align: center; margin-top: 12px; font-size: 14.5px; }
 .skillnet .pill-link[hidden] { display: none; }
-.skillnet .net { display: block; width: 100%; height: auto; margin: 8px auto 0; font-family: inherit; overflow: visible; }
-.net .cloud circle { fill: #d3d3ce; }
-.net .ring { fill: none; stroke: #ecece8; stroke-width: 1; }
-.net path { fill: none; stroke: #cfcfca; transition: stroke .15s, stroke-width .15s, opacity .15s; }
-.net .e1 { stroke-width: 1.6; }
-.net .e2 { stroke-width: 1.1; }
+.net-scroll { overflow-x: auto; width: min(1300px, 100vw - 24px); position: relative; left: 50%; transform: translateX(-50%); margin-top: 6px; -webkit-overflow-scrolling: touch; }
+.skillnet .net { display: block; width: 100%; min-width: 900px; height: auto; font-family: inherit; overflow: visible; }
+.net .cloud { opacity: .2; transition: opacity .2s; }
+.net path { fill: none; stroke: var(--c); opacity: .4; transition: opacity .15s, stroke-width .15s; }
+.net .e0 { stroke-width: 2.2; }
+.net .e1 { stroke-width: 1.5; }
+.net .e2 { stroke-width: 1; }
 .net .hub { fill: var(--ink); }
-.net .cnode rect { fill: #fff; stroke: var(--ink); stroke-width: 1.3; transition: fill .15s; }
-.net .cnode text { font-size: 16px; font-weight: 500; fill: var(--ink); }
-.net .snode { outline: none; cursor: default; }
-.net .snode circle { fill: #fff; stroke: #8e8e93; stroke-width: 1.4; transition: fill .15s, stroke .15s, transform .15s; transform-box: fill-box; transform-origin: center; }
-.net .snode text { font-size: 15px; fill: var(--ink-2); transition: opacity .15s; }
-.skillnet.focus .net path { opacity: .25; }
-.skillnet.focus .net path.on, .skillnet.focus .net path.on2 { opacity: 1; stroke: var(--ink); }
-.skillnet.focus .net path.on2 { stroke-width: 2.6; }
-.skillnet.focus .net .snode text { opacity: .25; }
-.skillnet.focus .net .cloud { opacity: .5; }
-.net .snode.on circle { stroke: var(--ink); stroke-width: 2; transform: scale(1.15); }
-.net .snode.on2 circle { fill: var(--ink); stroke: var(--ink); transform: scale(1.4); }
-.skillnet.focus .net .snode.on text { opacity: 1; fill: var(--ink); font-weight: 500; }
-.skillnet.focus .net .snode.on2 text { opacity: 1; fill: var(--ink); font-weight: 600; font-size: 16.5px; }
-.skillnet.focus .net .cnode rect { stroke: #c4c4bf; }
-.skillnet.focus .net .cnode text { fill: var(--muted); }
-.net .cnode.on rect, .skillnet.focus .net .cnode.on rect { fill: var(--ink); stroke: var(--ink); }
-.net .cnode.on text, .skillnet.focus .net .cnode.on text { fill: #fff; }
-.net .snode:focus-visible circle { stroke-width: 3; }
-.chip-groups { display: none; }
-.chip-groups h4 { font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--faint); font-weight: 500; margin: 22px 0 8px; }
-.chip { display: inline-block; font-size: 14px; padding: 4px 10px; margin: 0 6px 6px 0; border-radius: 999px; border: 1px solid var(--line); color: var(--ink-2); transition: opacity .15s; }
-.skillnet.focus .chip { opacity: .35; }
-.skillnet.focus .chip.on { opacity: 1; border-color: var(--ink); color: var(--ink); }
-.skillnet.focus .chip.on2 { opacity: 1; background: var(--ink); border-color: var(--ink); color: #fff; font-weight: 500; }
+.net .node { outline: none; cursor: pointer; transition: opacity .15s; }
+.net .node circle { transform-box: fill-box; transform-origin: center; transition: transform .15s, fill .15s, stroke-width .15s; }
+.net .node text { paint-order: stroke; stroke: #fff; stroke-width: 4px; stroke-linejoin: round; }
+.net .anode circle { fill: var(--c); }
+.net .anode text { font-size: 18px; font-weight: 600; fill: var(--c); }
+.net .snode circle { fill: #fff; stroke: var(--c); stroke-width: 2; }
+.net .snode text { font-size: 15px; font-weight: 500; fill: var(--ink); }
+.net .lnode circle { fill: var(--c); opacity: .75; }
+.net .lnode text { font-size: 13px; fill: var(--muted); }
+.net .node:focus-visible circle { stroke: var(--ink); stroke-width: 3; }
+.skillnet.focus .net .cloud { opacity: .08; }
+.skillnet.focus .net path { opacity: .07; }
+.skillnet.focus .net .node { opacity: .2; }
+.skillnet.focus .net .node.on, .skillnet.focus .net .node.on2 { opacity: 1; }
+.skillnet.focus .net path.on { opacity: .85; stroke-width: 1.8; }
+.skillnet.focus .net path.on2 { opacity: 1; stroke-width: 2.8; }
+.net .anode.on circle { transform: scale(1.15); }
+.net .snode.on circle { stroke-width: 2.6; transform: scale(1.12); }
+.net .snode.on2 circle { fill: var(--c); transform: scale(1.35); }
+.net .snode.on2 text { font-weight: 700; }
+.net .lnode.on circle, .net .lnode.on2 circle { opacity: 1; transform: scale(1.5); }
+.net .lnode.on text { fill: var(--ink); }
+.net .lnode.on2 circle { transform: scale(1.9); }
+.net .lnode.on2 text { fill: var(--ink); font-weight: 700; }
 .hint-narrow { display: none; }
 @media (max-width: 760px) {
-  .skillnet .net, .hint-wide { display: none; }
-  .chip-groups, .hint-narrow { display: block; }
+  .hint-wide { display: none; }
+  .hint-narrow { display: block; }
   .skillnet .pills { justify-content: flex-start; }
   .skillnet .pill-link { text-align: left; }
 }
@@ -199,6 +199,7 @@ h1, h2, h3, h4 { font-weight: 500; letter-spacing: -0.02em; line-height: 1.15; m
 .legend span { display: inline-flex; align-items: center; gap: 8px; }
 .legend .dot { display: inline-block; width: 13px; height: 13px; border-radius: 50%; background: var(--ink); }
 .legend .dot.part { width: 10px; height: 10px; background: #fff; border: 2px solid var(--ink); }
+.legend .dot.small { width: 7px; height: 7px; margin: 0 3px; background: var(--muted); }
 
 /* ---------- experience / awards ---------- */
 .rows { border-top: 1px solid var(--line); }
