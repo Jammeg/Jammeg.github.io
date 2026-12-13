@@ -6,12 +6,12 @@
   <title>Pipe-climbing robot, IMechE Design Challenge winner - Jamie Megoran</title>
   <meta name="description" content="Project lead of the six-person Durham team that won the IMechE Design Challenge North East 2026 with a sub-1 kg pipe-climbing robot, plus Best Presentation and Best Poster.">
   <meta property="og:title" content="Pipe-climbing robot - IMechE Design Challenge winner">
-  <meta property="og:image" content="https://megoran.uk/img/pc-robot.jpg">
+  <meta property="og:image" content="https://jamiemegoran.com/img/pc-robot.jpg">
   <link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../css/style.css?v=6">
+  <link rel="stylesheet" href="../css/style.css?v=7">
 </head>
 <body>
 
@@ -41,7 +41,7 @@
 <div class="stats">
   <div><b>1st</b><span>of 8 universities in the North East</span></div>
   <div><b>850 g</b><span>final weight, limit 1 kg</span></div>
-  <div><b>~1 m/s</b><span>climbing speed</span></div>
+  <div><b>~0.4 m/s</b><span>fastest climb on the day</span></div>
 </div>
 
 <article class="prose text">
@@ -59,12 +59,12 @@
 
 <article class="prose text">
   <h2>Sizing the motor and wheel</h2>
-  <p>I wrote a MATLAB script to compare motors before we bought anything. For a given motor, wheel radius and robot mass it works out the torque needed, the operating point on the motor curve, the climb speed and the factor of safety. Sweeping the wheel radius finds the fastest wheel for each mass, and shows how much every gram we cut was worth.</p>
+  <p>I wrote a MATLAB script to compare motors before we bought anything. For a given motor, wheel radius and robot mass it works out the torque needed, the operating point on the motor curve, the climb speed and the factor of safety. Sweeping the wheel radius finds the fastest wheel for each mass, and shows how much every gram we cut was worth. It predicted about 0.34 m/s for the final robot with a 37.5 mm wheel; the real thing managed about 0.4 m/s, so the 50% efficiency and 20% slip I assumed were on the safe side.</p>
 </article>
 
 <figure class="fig mid plain">
-  <img src="../img/pc-analysis.png" alt="Two MATLAB-style plots: required torque and relative climb speed against wheel radius for three robot masses, with the optimum wheel marked on each curve" width="1400" height="1000" loading="lazy">
-  <figcaption>From my MATLAB model: required torque (top) and climb speed (bottom) against wheel radius for three robot masses. Dots mark the fastest wheel for each mass; squares are our 37.5 mm wheel.</figcaption>
+  <img src="../img/pc-analysis2.png" alt="Two MATLAB-style plots: required torque and predicted climb speed against wheel radius for three robot masses, with the optimum wheel marked on each curve and the measured 0.4 m/s starred" width="1400" height="1000" loading="lazy">
+  <figcaption>From my MATLAB model: required torque (top) and climb speed (bottom) against wheel radius for three robot masses. Dots mark the fastest wheel for each mass, squares are our 37.5 mm wheel, and the star is what the final robot did on the day.</figcaption>
 </figure>
 
 <article class="prose text">
@@ -79,7 +79,7 @@
 
 <article class="prose text">
   <h2>Result</h2>
-  <p>We won the North East round of the IMechE Design Challenge against teams from 8 universities, and took Best Presentation and Best Poster as well. On the day it climbed at about 1 m/s, faster than any other team's robot.</p>
+  <p>We won the North East round of the IMechE Design Challenge against teams from 8 universities, and took Best Presentation and Best Poster as well. On the day it climbed at about 0.4 m/s, the fastest of any team by a long way.</p>
 </article>
 
 <figure class="fig wide">

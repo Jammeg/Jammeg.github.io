@@ -5,17 +5,17 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Jamie Megoran - Engineering portfolio</title>
   <meta name="description" content="Jamie Megoran: MEng Engineering student at Durham University and Mechanical Lead of Durham Heart. Projects in artificial hearts, high-voltage ion thrusters, robotics and embedded electronics.">
-  <link rel="canonical" href="https://megoran.uk/">
+  <link rel="canonical" href="https://jamiemegoran.com/">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Jamie Megoran - Engineering portfolio">
   <meta property="og:description" content="Artificial hearts, ion thrusters, climbing robots and hydrogen safety electronics. MEng Engineering, Durham University.">
-  <meta property="og:image" content="https://megoran.uk/img/dh-feature.jpg">
-  <meta property="og:url" content="https://megoran.uk/">
+  <meta property="og:image" content="https://jamiemegoran.com/img/dh-feature.jpg">
+  <meta property="og:url" content="https://jamiemegoran.com/">
   <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=6">
+  <link rel="stylesheet" href="css/style.css?v=7">
 </head>
 <body>
 
@@ -44,7 +44,7 @@
       <a class="tile feature" href="projects/durham-heart.html">
         <div class="tile-img"><img src="img/dh-feature.jpg" alt="Renders of DART, the current Durham Heart pump, from the front and from above" width="1800" height="900"></div>
         <div class="tile-meta"><h3>Durham Heart</h3><span>2025 - now</span></div>
-        <p>A student-built total artificial heart. I lead the mechanical team; my magnetic alignment system won the 2026 Heart Hackathon challenge award.</p>
+        <p>A student-built total artificial heart. I lead the mechanical team; my magnetic alignment system won the challenge award at the 2026 Heart Hackathon in China.</p>
       </a>
 
       <a class="tile" href="projects/ion-thruster.html">
@@ -110,6 +110,18 @@
         <p>Summer placement commissioning four hydrogen power units for Geopura: inverter and fuel cell set-up, resistance checks and electrical fault finding.</p>
       </a>
       <div class="list-row">
+        <h4>LM4780 power amplifier in LTspice</h4><span class="yr">2026</span>
+        <p>Electronics coursework in a group of three. We modelled a 2 &times; 60 W class-AB amplifier using an adapted LM3886 PSpice model, found the reference schematic had one channel wired with positive feedback, and matched theory to within 0.01 dB of gain. Redesigning it for a &plusmn;25 V supply with a bridged output and a 4 &Omega; load took it from 32 W to 63 W per channel at 1% distortion, against a 55 W target.</p>
+      </div>
+      <div class="list-row">
+        <h4>Three-phase network analysis in Python</h4><span class="yr">2026 - 27</span>
+        <p>Electrical coursework: a phasor solver for a generator feeding two lines and three loads, one of them delta-connected. Working back from the far busbar with KCL and KVL in complex numbers, it finds every current and voltage, the real and reactive power and power factor of each part, and the capacitor bank needed to bring the power factor up to 0.96.</p>
+      </div>
+      <div class="list-row">
+        <h4>Regression and reliability modelling</h4><span class="yr">2026 - 27</span>
+        <p>Probability and Statistics coursework: twelve regression models of fuel use for 82 cars in MATLAB, compared by adjusted R&sup2; with Kolmogorov-Smirnov checks on the residuals, and a Markov-chain simulation in Python of 100 generators failing and being repaired under four regimes, run 1000 times each.</p>
+      </div>
+      <div class="list-row">
         <h4>Button debouncer in Verilog</h4><span class="yr">2026</span>
         <p>A parameterised debouncer with a two-flip-flop synchroniser and a stability counter, verified against its own testbench in Icarus Verilog.</p>
       </div>
@@ -123,89 +135,6 @@
       </a>
     </div>
 
-    <div class="section-head" id="coursework" style="margin-top:88px">
-      <h2>Second-year coursework</h2>
-      <p>The individual and small-group projects from my 2026 - 27 modules.</p>
-    </div>
-    <div class="cw-list">
-      <article class="cw">
-        <figure>
-          <img src="img/cw-amp.jpg" alt="Log-log plot of total harmonic distortion against output power for four supply and load configurations, with the 1% THD point starred on each" width="1200" height="800" loading="lazy">
-          <figcaption>Distortion against output power for each supply and load. Stars mark 1% THD.</figcaption>
-        </figure>
-        <div>
-          <div class="meta">Electronics 2 &middot; group of three &middot; 2026</div>
-          <h3>LM4780 power amplifier in LTspice</h3>
-          <p>We modelled TI's LM4780, a 2 &times; 60 W class-AB audio amplifier, in LTspice. There is no LM4780 model, so we adapted TI's LM3886 PSpice model, fixed the errors that stopped it running in LTspice, and found that the reference schematic wired one channel with positive feedback, which latches it to a supply rail.</p>
-          <p>The model matched theory closely: 26.44 dB of gain against 26.44 dB predicted, and a bandwidth of 3.38 Hz to 419 kHz. We then swept input amplitude, frequency and feedback resistance, and redesigned the circuit for a &plusmn;25 V supply. Comparing a bridged output with a 4 &Omega; load took it from 32 W to 63 W per channel at 1% distortion, against a 55 W target.</p>
-        </div>
-      </article>
-      <article class="cw">
-        <figure>
-          <div class="cw-svg">
-          <svg viewBox="0 0 600 400" role="img" aria-label="Single-line diagram of the three-phase network" font-family="DM Sans, Helvetica, Arial, sans-serif">
-          <rect width="600" height="400" fill="#fff"/>
-          <g fill="none" stroke="#111" stroke-width="1.5" stroke-linejoin="round">
-          <circle cx="52" cy="138" r="22"/>
-          <path d="M40 138c4 -9 8 -9 12 0s8 9 12 0"/>
-          <text x="52" y="184" font-size="14" fill="#6e6e73" text-anchor="middle" stroke="none">Generator</text>
-          <text x="52" y="201" font-size="14" fill="#6e6e73" text-anchor="middle" stroke="none">50 Hz</text>
-          <path d="M74 138H90"/><rect x="90" y="129" width="38" height="18" rx="2" fill="#fff"/><path d="M128 138H150"/>
-          <text x="109" y="120" font-size="14" fill="#6e6e73" text-anchor="middle" stroke="none">Z_s</text>
-          <path d="M150 104V172" stroke-width="5"/>
-          <text x="150" y="92" font-size="16" fill="#111" text-anchor="middle" stroke="none" font-weight="500">T1</text>
-          <path d="M350 104V172" stroke-width="5"/>
-          <text x="350" y="92" font-size="16" fill="#111" text-anchor="middle" stroke="none" font-weight="500">T2</text>
-          <path d="M540 104V172" stroke-width="5"/>
-          <text x="540" y="92" font-size="16" fill="#111" text-anchor="middle" stroke="none" font-weight="500">T3</text>
-          <path d="M150 138H220.0M280.0 138H350"/>
-          <rect x="220.0" y="128" width="60" height="20" rx="2" fill="#fff"/>
-          <text x="250.0" y="118" font-size="15" fill="#111" text-anchor="middle" stroke="none">Line 1, 300 m</text>
-          <text x="250.0" y="170" font-size="13" fill="#6e6e73" text-anchor="middle" stroke="none">0.12 + j0.28 &#937;</text>
-          <path d="M350 138H415.0M475.0 138H540"/>
-          <rect x="415.0" y="128" width="60" height="20" rx="2" fill="#fff"/>
-          <text x="445.0" y="118" font-size="15" fill="#111" text-anchor="middle" stroke="none">Line 2, 200 m</text>
-          <text x="445.0" y="170" font-size="13" fill="#6e6e73" text-anchor="middle" stroke="none">0.08 + j0.19 &#937;</text>
-          <path d="M350 172V198"/>
-          <path d="M350 198V256"/><path d="M344 247L350 256L356 247" fill="#111"/>
-          <text x="350" y="280" font-size="15" fill="#111" text-anchor="middle" stroke="none">Load 1 (Y)</text>
-          <text x="350" y="299" font-size="13" fill="#6e6e73" text-anchor="middle" stroke="none">12 &#937; + 9 mH</text>
-          <path d="M540 172V198H420M540 198H578"/>
-          <path d="M420 198V256"/><path d="M414 247L420 256L426 247" fill="#111"/>
-          <text x="420" y="280" font-size="15" fill="#111" text-anchor="middle" stroke="none">Load 2</text>
-          <text x="420" y="299" font-size="13" fill="#6e6e73" text-anchor="middle" stroke="none">15 kW</text>
-          <path d="M500 198V256"/><path d="M494 247L500 256L506 247" fill="#111"/>
-          <text x="500" y="280" font-size="15" fill="#111" text-anchor="middle" stroke="none">Load 3 (&#916;)</text>
-          <text x="500" y="299" font-size="13" fill="#6e6e73" text-anchor="middle" stroke="none">18 &#937; + 36 mH</text>
-          <g stroke-dasharray="4 3"><path d="M578 198V230"/></g>
-          <path d="M566 230H590M566 238H590"/><path d="M578 238V250"/>
-          <path d="M570 250H586M573 254H583M576 258H580"/>
-          <text x="596" y="280" font-size="15" fill="#111" text-anchor="end" stroke="none">C</text>
-          <text x="596" y="299" font-size="13" fill="#6e6e73" text-anchor="end" stroke="none">bank</text>
-          </g></svg>
-          </div>
-          <figcaption>The network as a single-line diagram. The capacitor bank is what the last part sizes.</figcaption>
-        </figure>
-        <div>
-          <div class="meta">Electrical 2 &middot; individual &middot; 2026 - 27</div>
-          <h3>Three-phase network analysis in Python</h3>
-          <p>A phasor solver for a 50 Hz three-phase network: a generator with internal impedance feeding two lines and three loads, one of them delta-connected, which the code converts to an equivalent star.</p>
-          <p>Working back from the far busbar, it uses KCL for the currents and KVL for the voltages, all as complex numbers, to find every current and voltage as a magnitude and angle. From those it works out the real and reactive power and power factor of each load, line and the generator, and draws the generator's power triangle. The last part sizes a capacitor bank to bring the power factor up to 0.96 lagging.</p>
-        </div>
-      </article>
-      <article class="cw">
-        <figure>
-          <img src="img/cw-regression.jpg" alt="Two scatter plots of 82 cars: miles per gallon falls along a curve as horsepower rises, while gallons per mile rises almost in a straight line" width="1200" height="800" loading="lazy">
-          <figcaption>The same 82 cars two ways: gallons per mile is far closer to linear than miles per gallon.</figcaption>
-        </figure>
-        <div>
-          <div class="meta">Probability and Statistics &middot; individual &middot; 2026 - 27</div>
-          <h3>Regression and reliability modelling</h3>
-          <p>Two parts. The first fits twelve linear regression models to US EPA data on 82 cars to predict fuel use from horsepower, weight, cab volume and top speed, in MATLAB. I compared them by adjusted R&sup2; and checked each one's residuals for normality with a Kolmogorov-Smirnov test. Fuel per mile turned out to be a much better target than miles per gallon in every case.</p>
-          <p>The second is a Markov-chain simulation in Python of 100 generators failing and being repaired. It compares four regimes, step or gradually rising failure rates with random or scheduled repairs, running each 1000 times to get the spread of total generation.</p>
-        </div>
-      </article>
-    </div>
   </section>
 
   <section class="section wrap" id="what-i-do">
@@ -235,12 +164,12 @@
   <section class="section wrap" id="skills">
     <div class="section-head">
       <h2>Skill map</h2>
-      <p><span class="hint-wide">Hover over a project to see the skills it used, or over a skill to see where I used it.</span><span class="hint-narrow">Tap a project to see the skills it used.</span></p>
+      <p><span class="hint-wide">Pick a project to see the skills it used, or hover over a skill. Bigger dots are skills I have used more.</span><span class="hint-narrow">Tap a project to see the skills it used.</span></p>
     </div>
     <div class="skillnet" id="skillnet"></div>
     <div class="legend">
-      <span><i class="ln"></i> Main part of my work</span>
-      <span><i class="ln part"></i> Used, or done with the team</span>
+      <span><i class="dot"></i> Main part of my work</span>
+      <span><i class="dot part"></i> Used, or done with the team</span>
     </div>
     <div class="more-skills">
       <h3>Other skills and tools</h3>
@@ -301,6 +230,6 @@
   <div class="foot"><span>&copy; 2026 Jamie Megoran</span><span>Durham and Newcastle, UK</span></div>
 </footer>
 
-<script src="js/main.js?v=6"></script>
+<script src="js/main.js?v=7"></script>
 </body>
 </html>

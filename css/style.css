@@ -145,49 +145,60 @@ h1, h2, h3, h4 { font-weight: 500; letter-spacing: -0.02em; line-height: 1.15; m
 .col p { margin: 0; color: var(--ink-2); font-size: 15.5px; }
 
 /* ---------- skill map ---------- */
-.skillnet { border-top: 1px solid var(--line); padding-top: 18px; }
-.skillnet .net { display: block; width: 100%; height: auto; font-family: inherit; overflow: visible; }
-.net .edges path { fill: none; stroke: #d3d3ce; stroke-width: 1; transition: stroke .15s, opacity .15s; }
-.net .edges path.main { stroke-width: 1.7; stroke: #c4c4bf; }
-.net .edges path.part { stroke-dasharray: 4 4; }
-.net .grp { font-size: 12px; letter-spacing: .1em; fill: var(--faint); font-weight: 500; }
-.net .snode { cursor: default; outline: none; }
-.net .snode circle { fill: #fff; stroke: #8e8e93; stroke-width: 1.4; transition: fill .15s; }
-.net .snode text { font-size: 14px; fill: var(--ink-2); transition: opacity .15s; }
-.net .pnode { cursor: pointer; outline: none; }
-.net .pnode rect { fill: #fff; stroke: var(--ink); stroke-width: 1.3; transition: fill .15s; }
-.net .pnode text { font-size: 14px; font-weight: 500; fill: var(--ink); }
-.skillnet.focus .net .edges path { opacity: .18; }
-.skillnet.focus .net .edges path.on { opacity: 1; stroke: var(--ink); }
-.skillnet.focus .net .snode text { opacity: .35; }
-.skillnet.focus .net .snode.on text, .skillnet.focus .net .snode.on2 text { opacity: 1; fill: var(--ink); }
-.net .snode.on circle { fill: #fff; stroke: var(--ink); stroke-width: 2; }
-.net .snode.on2 circle { fill: var(--ink); stroke: var(--ink); }
-.skillnet.focus .net .snode.on2 text { font-weight: 500; }
-.skillnet.focus .net .pnode rect { stroke: #b9b9b4; }
-.skillnet.focus .net .pnode text { fill: var(--muted); }
-.net .pnode.on rect, .skillnet.focus .net .pnode.on rect { fill: var(--ink); stroke: var(--ink); }
-.net .pnode.on text, .skillnet.focus .net .pnode.on text { fill: #fff; }
-.net .pnode:focus-visible rect, .net .snode:focus-visible circle { stroke-width: 3; }
-.chipnet { display: none; }
-.chip-projects { display: flex; flex-wrap: wrap; gap: 8px; }
-.chip-projects button { font: inherit; font-size: 14px; font-weight: 500; padding: 7px 13px; border-radius: 999px; border: 1.3px solid var(--ink); background: #fff; color: var(--ink); cursor: pointer; }
-.chip-projects button.on { background: var(--ink); color: #fff; }
-.chip-link { display: inline-block; margin-top: 12px; font-size: 14.5px; }
+.skillnet { border-top: 1px solid var(--line); padding-top: 26px; }
+.skillnet .pills { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.skillnet .pills button { font: inherit; font-size: 14px; font-weight: 500; padding: 7px 14px; border-radius: 999px; border: 1.3px solid var(--line); background: #fff; color: var(--ink-2); cursor: pointer; transition: background .15s, color .15s, border-color .15s; }
+.skillnet .pills button:hover, .skillnet .pills button.hint { border-color: var(--ink); color: var(--ink); }
+.skillnet .pills button.on, .skillnet .pills button.hint2 { background: var(--ink); border-color: var(--ink); color: #fff; }
+.skillnet .pills button:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.skillnet .pill-link { display: block; text-align: center; margin-top: 12px; font-size: 14.5px; }
+.skillnet .pill-link[hidden] { display: none; }
+.skillnet .net { display: block; width: 100%; height: auto; margin: 8px auto 0; font-family: inherit; overflow: visible; }
+.net .cloud circle { fill: #d3d3ce; }
+.net .ring { fill: none; stroke: #ecece8; stroke-width: 1; }
+.net path { fill: none; stroke: #cfcfca; transition: stroke .15s, stroke-width .15s, opacity .15s; }
+.net .e1 { stroke-width: 1.6; }
+.net .e2 { stroke-width: 1.1; }
+.net .hub { fill: var(--ink); }
+.net .cnode rect { fill: #fff; stroke: var(--ink); stroke-width: 1.3; transition: fill .15s; }
+.net .cnode text { font-size: 16px; font-weight: 500; fill: var(--ink); }
+.net .snode { outline: none; cursor: default; }
+.net .snode circle { fill: #fff; stroke: #8e8e93; stroke-width: 1.4; transition: fill .15s, stroke .15s, transform .15s; transform-box: fill-box; transform-origin: center; }
+.net .snode text { font-size: 15px; fill: var(--ink-2); transition: opacity .15s; }
+.skillnet.focus .net path { opacity: .25; }
+.skillnet.focus .net path.on, .skillnet.focus .net path.on2 { opacity: 1; stroke: var(--ink); }
+.skillnet.focus .net path.on2 { stroke-width: 2.6; }
+.skillnet.focus .net .snode text { opacity: .25; }
+.skillnet.focus .net .cloud { opacity: .5; }
+.net .snode.on circle { stroke: var(--ink); stroke-width: 2; transform: scale(1.15); }
+.net .snode.on2 circle { fill: var(--ink); stroke: var(--ink); transform: scale(1.4); }
+.skillnet.focus .net .snode.on text { opacity: 1; fill: var(--ink); font-weight: 500; }
+.skillnet.focus .net .snode.on2 text { opacity: 1; fill: var(--ink); font-weight: 600; font-size: 16.5px; }
+.skillnet.focus .net .cnode rect { stroke: #c4c4bf; }
+.skillnet.focus .net .cnode text { fill: var(--muted); }
+.net .cnode.on rect, .skillnet.focus .net .cnode.on rect { fill: var(--ink); stroke: var(--ink); }
+.net .cnode.on text, .skillnet.focus .net .cnode.on text { fill: #fff; }
+.net .snode:focus-visible circle { stroke-width: 3; }
+.chip-groups { display: none; }
 .chip-groups h4 { font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--faint); font-weight: 500; margin: 22px 0 8px; }
 .chip { display: inline-block; font-size: 14px; padding: 4px 10px; margin: 0 6px 6px 0; border-radius: 999px; border: 1px solid var(--line); color: var(--ink-2); transition: opacity .15s; }
-.chipnet.focus .chip { opacity: .35; }
-.chipnet.focus .chip.on { opacity: 1; border-color: var(--ink); color: var(--ink); }
-.chipnet.focus .chip.on2 { opacity: 1; background: var(--ink); border-color: var(--ink); color: #fff; }
+.skillnet.focus .chip { opacity: .35; }
+.skillnet.focus .chip.on { opacity: 1; border-color: var(--ink); color: var(--ink); }
+.skillnet.focus .chip.on2 { opacity: 1; background: var(--ink); border-color: var(--ink); color: #fff; font-weight: 500; }
 .hint-narrow { display: none; }
 @media (max-width: 760px) {
   .skillnet .net, .hint-wide { display: none; }
-  .chipnet, .hint-narrow { display: block; }
+  .chip-groups, .hint-narrow { display: block; }
+  .skillnet .pills { justify-content: flex-start; }
+  .skillnet .pill-link { text-align: left; }
 }
+@media (prefers-reduced-motion: reduce) { .net *, .skillnet .pills button { transition: none !important; } }
 .ln { display: inline-block; width: 22px; height: 0; border-top: 2px solid var(--ink); vertical-align: middle; }
 .ln.part { border-top: 1.5px dashed var(--ink); }
 .legend { display: flex; gap: 22px; color: var(--muted); font-size: 14px; margin-top: 14px; flex-wrap: wrap; }
 .legend span { display: inline-flex; align-items: center; gap: 8px; }
+.legend .dot { display: inline-block; width: 13px; height: 13px; border-radius: 50%; background: var(--ink); }
+.legend .dot.part { width: 10px; height: 10px; background: #fff; border: 2px solid var(--ink); }
 
 /* ---------- experience / awards ---------- */
 .rows { border-top: 1px solid var(--line); }
@@ -323,16 +334,3 @@ pre.code .k { color: #f0a46b; }
 .p-head .status span { width: 7px; height: 7px; border-radius: 50%; background: var(--accent, #d9541e); }
 .hscroll { overflow-x: auto; -webkit-overflow-scrolling: touch; border-radius: 4px; }
 @media (max-width: 680px) { .hscroll svg { min-width: 720px; } }
-/* ---------- coursework ---------- */
-.cw-list { border-top: 1px solid var(--line); }
-.cw { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 44px; padding: 40px 0; border-bottom: 1px solid var(--line); align-items: center; }
-.cw figure { margin: 0; }
-.cw img, .cw .cw-svg svg { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 4px; background: #fff; }
-.cw figcaption { color: var(--muted); font-size: 13.5px; margin-top: 9px; }
-.cw .meta { font-size: 13px; color: var(--muted); margin-bottom: 8px; }
-.cw h3 { font-size: 22px; margin: 0 0 12px; }
-.cw p { color: var(--ink-2); font-size: 15.5px; margin: 0 0 12px; }
-.cw p:last-child { margin-bottom: 0; }
-@media (max-width: 860px) {
-  .cw { grid-template-columns: 1fr; gap: 20px; }
-}

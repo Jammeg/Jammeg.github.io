@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://megoran.uk/sitemap.xml
+Sitemap: https://jamiemegoran.com/sitemap.xml
