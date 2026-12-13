@@ -112,12 +112,7 @@ h1, h2, h3, h4 { font-weight: 500; letter-spacing: -0.02em; line-height: 1.15; m
 .tile p { margin: 6px 0 0; color: var(--muted); font-size: 15.5px; line-height: 1.5; }
 
 /* ---------- skills outside the map ---------- */
-.more-skills { margin-top: 56px; }
-.more-skills h3 { font-size: 20px; margin-bottom: 14px; }
-.more-grid { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--line); }
-.more-grid div { padding: 18px 22px 4px 0; }
-.more-grid h4 { font-size: 16px; margin-bottom: 6px; }
-.more-grid p { margin: 0; color: var(--muted); font-size: 15px; line-height: 1.5; }
+.foot-note { color: var(--muted); font-size: 14px; margin: 18px 0 0; }
 
 /* ---------- other work list ---------- */
 .list { border-top: 1px solid var(--line); margin-top: 18px; }
@@ -157,10 +152,9 @@ h1, h2, h3, h4 { font-weight: 500; letter-spacing: -0.02em; line-height: 1.15; m
 .skillnet .net { display: block; width: 100%; min-width: 900px; height: auto; font-family: inherit; overflow: visible; }
 .net .cloud { opacity: .2; transition: opacity .2s; }
 .net path { fill: none; stroke: var(--c); opacity: .4; transition: opacity .15s, stroke-width .15s; }
-.net .e0 { stroke-width: 2.2; }
+.net .e0 { stroke-width: 2.6; opacity: .55; }
 .net .e1 { stroke-width: 1.5; }
 .net .e2 { stroke-width: 1; }
-.net .hub { fill: var(--ink); }
 .net .node { outline: none; cursor: pointer; transition: opacity .15s; }
 .net .node circle { transform-box: fill-box; transform-origin: center; transition: transform .15s, fill .15s, stroke-width .15s; }
 .net .node text { paint-order: stroke; stroke: #fff; stroke-width: 4px; stroke-linejoin: round; }
@@ -189,7 +183,8 @@ h1, h2, h3, h4 { font-weight: 500; letter-spacing: -0.02em; line-height: 1.15; m
 @media (max-width: 760px) {
   .hint-wide { display: none; }
   .hint-narrow { display: block; }
-  .skillnet .pills { justify-content: flex-start; }
+  .skillnet .pills { justify-content: flex-start; gap: 6px; }
+  .skillnet .pills button { font-size: 13px; padding: 6px 11px; }
   .skillnet .pill-link { text-align: left; }
 }
 @media (prefers-reduced-motion: reduce) { .net *, .skillnet .pills button { transition: none !important; } }
@@ -239,7 +234,7 @@ h1, h2, h3, h4 { font-weight: 500; letter-spacing: -0.02em; line-height: 1.15; m
 }
 .facts div { padding: 16px 18px; border-left: 1px solid var(--line); }
 .facts div:first-child { border-left: 0; }
-.facts dt { font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--faint); margin-bottom: 4px; }
+.facts dt { font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin-bottom: 4px; }
 .facts dd { margin: 0; font-size: 15.5px; line-height: 1.45; }
 
 .stats { display: grid; grid-template-columns: repeat(3, 1fr); max-width: 900px; margin: 0 auto; text-align: center; }
@@ -307,12 +302,10 @@ pre.code .k { color: #f0a46b; }
   .facts div:nth-child(3) { border-left: 0; }
   .facts div:nth-child(n+3) { border-top: 1px solid var(--line); }
   .fig-row.three { grid-template-columns: 1fr 1fr; }
-  .more-grid { grid-template-columns: 1fr 1fr; }
 }
 @media (max-width: 680px) {
   body { font-size: 16px; }
   .grid { grid-template-columns: 1fr; gap: 40px; }
-  .more-grid { grid-template-columns: 1fr; }
   .section-head { display: block; }
   .section-head p { margin-top: 10px; }
   .row { grid-template-columns: 1fr; gap: 4px; }
@@ -334,4 +327,8 @@ pre.code .k { color: #f0a46b; }
 .p-head .status { display: inline-flex; align-items: center; gap: 8px; margin: 0 0 14px; padding: 5px 12px; border: 1px solid var(--line); border-radius: 999px; font-size: 13.5px; color: var(--ink-2); }
 .p-head .status span { width: 7px; height: 7px; border-radius: 50%; background: var(--accent, #d9541e); }
 .hscroll { overflow-x: auto; -webkit-overflow-scrolling: touch; border-radius: 4px; }
-@media (max-width: 680px) { .hscroll svg { min-width: 720px; } }
+@media (max-width: 680px) {
+  .hscroll svg { min-width: 720px; }
+  table.data { display: block; overflow-x: auto; -webkit-overflow-scrolling: touch; font-size: 14px; }
+  table.data th, table.data td { padding: 8px 10px 8px 0; }
+}

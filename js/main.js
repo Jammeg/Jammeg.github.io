@@ -14,48 +14,51 @@
     ["Climbing robot", "projects/pipe-climbing-robot.html"],
     ["Traffic optimiser", "projects/traffic-optimiser.html"],
     ["H₂ safety controller", "projects/hydrogen-safety-controller.html"],
-    ["AECOM jig", "#other"],
+    ["AECOM", "about.html#experience"],
     ["Racing drone", "#other"],
     ["Siemens Energy", "about.html#experience"],
     ["Coursework", "#other"]
   ];
   //                                       Heart Thr Robot Traf H2 AECOM Drone Siem CW
-  // [area, colour, side (1 right, -1 left), skills]; areas on each side run top to bottom
+  // [area, colour, side (1 right, -1 left), skills]; areas on each side run top to bottom.
+  // A specific skill with no projects ([]) is one I have but no project on this site shows.
   var TREE = [
     ["Mechanical", "#d9541e", 1, [
-      ["CAD (SolidWorks)",       [2, 2, 2, 0, 0, 1, 2, 0, 0], [["Parametric global variables", [0]], ["Multi-part assemblies", [0, 2]], ["FEA", [0]], ["Studio renders", [2]]]],
-      ["Design for manufacture", [2, 1, 2, 0, 0, 2, 1, 0, 0], [["3D printing (FDM)", [0, 1, 2, 5, 6]], ["Silicone moulding", [0]], ["Jigs and fixtures", [5]]]],
-      ["Workshop processes",     [0, 2, 1, 0, 0, 0, 0, 0, 0], [["Laser cutting", [2]], ["CNC milling", [2]], ["Electroplating", [1]]]],
+      ["CAD",                    [2, 2, 2, 0, 0, 2, 2, 0, 0], [["SolidWorks assemblies", [0, 2]], ["Parametric global variables", [0]], ["FEA", [0]], ["Studio renders", [2]], ["AutoCAD", [5]], ["Revit", [5]]]],
+      ["Design for manufacture", [2, 1, 2, 0, 0, 2, 1, 0, 0], [["3D printing (FDM)", [0, 1, 2, 5, 6]], ["SLA resin printing", []], ["Rapid prototyping", [0, 1, 2]], ["Silicone moulding", [0]], ["Jigs and fixtures", [5]]]],
+      ["Workshop processes",     [0, 2, 1, 0, 0, 0, 0, 0, 0], [["Laser cutting", [2]], ["CNC milling", [2]], ["Metal machining", []], ["Electroplating", [1]]]],
       ["Magnetic design",        [2, 0, 0, 0, 0, 0, 0, 0, 0], [["Passive magnetic alignment", [0]], ["Slotted magnet bars", [0]]]],
-      ["Test rigs",              [2, 2, 0, 0, 0, 0, 0, 0, 0], [["Mock circulatory loop", [0]], ["Load-cell thrust stand", [1]]]],
-      ["Lean manufacturing",     [0, 0, 0, 0, 0, 0, 0, 2, 0], [["5S", [7]], ["SMED changeovers", [7]]]]
+      ["Testing and lab work",   [2, 2, 0, 0, 0, 0, 0, 0, 0], [["Mock circulatory loop", [0]], ["Load-cell thrust stand", [1]], ["Mechanical lab equipment", []]]],
+      ["Lean manufacturing",     [0, 0, 0, 0, 0, 0, 0, 2, 0], [["5S", [7]], ["SMED changeovers", [7]], ["TIMWOODS waste analysis", [7]]]]
     ]],
     ["Management", "#7d4fae", 1, [
-      ["Leading a team",         [2, 0, 2, 0, 0, 0, 0, 0, 0], [["Mechanical team of 40+", [0]], ["Weekly design sessions", [0]], ["Six-person design team", [2]]]],
-      ["Project management",     [2, 0, 2, 0, 1, 0, 0, 0, 0], [["Splitting work across sub-teams", [0]], ["Weighted design matrix", [4]], ["Risk matrix", [4]]]],
-      ["Technical presenting",   [2, 0, 2, 1, 2, 0, 0, 0, 0], [["Judges' Q&A at ISMCS", [0]], ["Lecture at Wuhan University", [0]], ["Best Presentation, IMechE", [2]], ["Feasibility review", [4]]]],
+      ["Leading a team",         [2, 0, 2, 0, 0, 0, 0, 0, 1], [["Mechanical team of 40+", [0]], ["Weekly design sessions", [0]], ["Six-person design team", [2]], ["Electronics coursework group", [8]], ["Mentoring first-years", [0]]]],
+      ["Project management",     [2, 0, 2, 0, 1, 0, 0, 0, 0], [["Splitting work across sub-teams", [0]], ["Weighted design matrix", [4]], ["Risk matrix", [4]], ["Cross-functional teamwork", []]]],
+      ["Technical presenting",   [2, 0, 2, 1, 2, 0, 0, 0, 0], [["Judges' Q&A at ISMCS", [0]], ["Lecture at Wuhan University", [0]], ["Best Presentation, IMechE", [2]], ["Feasibility review", [4]], ["Outreach talks", [0]]]],
       ["Root cause analysis",    [1, 0, 1, 0, 0, 0, 2, 2, 0], [["Sealing after water damage", [6]], ["Electrical fault finding", [7]]]],
       ["Grants and reports",     [2, 0, 0, 0, 0, 0, 0, 0, 1], [["IMechE grant, £750", [0]], ["Competition report", [0]], ["Technical reports", [8]]]]
     ]],
     ["Electronics", "#2f6db5", -1, [
-      ["Circuit design",         [1, 2, 2, 0, 2, 0, 1, 0, 2], [["LTspice simulation", [8]], ["Class-AB amplifiers", [8]], ["Differential amplifiers", [4]], ["KiCad schematics", [1]]]],
-      ["Embedded C/C++",         [0, 2, 0, 0, 1, 0, 0, 0, 0], [["Trimmed-mean filtering", [1]], ["Drift compensation", [1]], ["CAN messaging", [4]]]],
+      ["Circuit design",         [1, 2, 2, 0, 2, 0, 1, 0, 2], [["LTspice simulation", [8]], ["Class-AB amplifiers", [8]], ["Differential amplifiers", [4]], ["KiCad schematics and PCBs", [1, 2]]]],
+      ["Embedded C/C++",         [0, 2, 0, 0, 1, 0, 0, 0, 0], [["Arduino", [1]], ["Trimmed-mean filtering", [1]], ["Drift compensation", [1]], ["CAN messaging", [4]]]],
+      ["Digital logic",          [0, 0, 0, 0, 0, 0, 0, 0, 0], [["Verilog", []], ["Icarus Verilog testbenches", []]]],
       ["Sensors",                [1, 2, 0, 0, 2, 0, 0, 0, 0], [["Load cells (HX711)", [1]], ["Hydrogen sensors", [4]], ["Flow sensors", [0]]]],
-      ["High voltage and power", [1, 2, 0, 0, 1, 0, 1, 2, 1], [["25 kV supply", [1]], ["Wireless power (TET)", [0]], ["Three-phase networks", [8]], ["Buck converters", [4]]]],
+      ["Test and measurement",   [0, 1, 0, 0, 0, 0, 0, 0, 0], [["Oscilloscopes", []], ["Data acquisition", [1]], ["Signal processing", [1]], ["Soldering and wiring", []]]],
+      ["Power electronics and HV", [1, 2, 0, 0, 1, 0, 1, 2, 1], [["25 kV supply", [1]], ["Wireless power (TET)", [0]], ["Three-phase networks", [8]], ["Buck converters", [4]]]],
       ["Functional safety",      [0, 0, 0, 0, 2, 0, 0, 1, 0], [["Fail-safe valve logic", [4]], ["Sensor voting", [4]]]],
       ["Commissioning",          [0, 1, 1, 0, 0, 0, 2, 2, 0], [["Fuel cells and inverters", [7]], ["Resistance checks", [7]]]]
     ]],
     ["Software", "#23917f", -1, [
-      ["Python",                 [0, 0, 0, 2, 0, 0, 0, 0, 2], [["Video processing", [3]], ["NumPy phasor solver", [8]], ["Markov-chain simulation", [8]]]],
+      ["Python",                 [0, 0, 0, 2, 0, 0, 0, 0, 2], [["OpenCV video processing", [3]], ["NumPy phasor solver", [8]], ["Markov-chain simulation", [8]]]],
       ["MATLAB",                 [0, 0, 2, 0, 0, 0, 0, 0, 2], [["Torque and speed model", [2]], ["Regression models", [8]]]],
       ["Optimisation",           [0, 0, 2, 2, 0, 0, 0, 0, 1], [["Particle swarm", [3]], ["Monte Carlo", [3, 8]], ["Parameter sweeps", [2]]]],
       ["Statistics and data",    [1, 2, 1, 2, 0, 0, 0, 0, 2], [["Distribution fitting", [3]], ["Kolmogorov-Smirnov tests", [3, 8]], ["Adjusted R²", [8]]]],
-      ["Machine learning",       [0, 0, 0, 1, 2, 0, 0, 0, 0], [["YOLOv8 detection", [3]], ["Sensor-health model", [4]]]]
+      ["Machine learning",       [0, 0, 0, 1, 2, 0, 0, 0, 0], [["Computer vision (YOLOv8)", [3]], ["Sensor-health model", [4]]]]
     ]]
   ];
 
   var NS = "http://www.w3.org/2000/svg";
-  var W = 1300, SH = 20, R1 = 100, R2 = 205, R3 = 395, GAP_S = 0.8, GAP_G = 1.8, PAD = 36;
+  var W = 1300, SH = 18, R1 = 100, R2 = 205, R3 = 395, GAP_S = 0.8, GAP_G = 1.8, PAD = 36;
   var areas = [], skills = [], leaves = [], pills = [], locked = null, H, CX = W / 2, CY;
 
   function el(name, attrs, parent) {
@@ -113,6 +116,15 @@
     S.dir = dir; S.y = CY + dy; S.x = CX + dir * r * Math.sqrt(Math.max(1 - (dy / ry) * (dy / ry), 0.04));
     S.r = 4.5 + 0.55 * sum(S.v);
   });
+  // keep each outer dot clear of any skill label at about the same height (labels run outwards)
+  function textW(t, px) { return t.length * px * 0.53; }
+  leaves.forEach(function (L) {
+    var need = 0;
+    skills.forEach(function (S) {
+      if (S.dir === L.dir && Math.abs(S.y - L.y) < 19) need = Math.max(need, Math.abs(S.x - CX) + S.r + 7 + textW(S.name, 15) + 18);
+    });
+    if (Math.abs(L.x - CX) < need) L.x = CX + L.dir * need;
+  });
   areas.forEach(function (A) {
     var mx = sum(A.skills.map(function (S) { return Math.abs(S.x - CX); })) / A.skills.length;
     var my = sum(A.skills.map(function (S) { return S.y - CY; })) / A.skills.length;
@@ -139,8 +151,19 @@
     var gEdges = el("g", { class: "edges" }, svg);
     var gNodes = el("g", { class: "nodes" }, svg);
 
+    // trunks: no dot in the middle. Each leaves the centre level, so the two on each side share one stem
+    // and the stems meet in a single line, then curves to its area and arrives level with the skill edges.
+    // The colour fades in from a neutral grey at the centre.
+    var defs = el("defs", {}, svg);
     areas.forEach(function (A) {
-      A.edge = el("path", { class: "e0", style: "--c:" + A.col, d: "M" + CX + " " + f(CY) + "L" + f(A.x) + " " + f(A.y) }, gEdges);
+      var id = "trunk" + A.i, dx = Math.abs(A.x - CX);
+      var g = el("linearGradient", { id: id, gradientUnits: "userSpaceOnUse", x1: CX, y1: f(CY), x2: f(A.x), y2: f(A.y) }, defs);
+      el("stop", { offset: "0", "stop-color": "#b9b9b4" }, g);
+      el("stop", { offset: "0.25", "stop-color": "#b9b9b4" }, g);
+      el("stop", { offset: "1", "stop-color": A.col }, g);
+      A.edge = el("path", { class: "e0", style: "--c:" + A.col + ";stroke:url(#" + id + ")",
+        d: "M" + f(CX - A.dir * 1) + " " + f(CY) + "C" + f(CX + A.dir * dx * 0.6) + " " + f(CY) + " " +
+          f(A.x - A.dir * dx * 0.55) + " " + f(A.y) + " " + f(A.x) + " " + f(A.y) }, gEdges);
     });
     skills.forEach(function (S) {
       var A = areas[S.a];
@@ -154,7 +177,7 @@
     });
 
     function node(cls, o, r, col, label, lx, ly, anchor) {
-      var g = el("g", { class: "node " + cls, tabindex: "0", style: "--c:" + col }, gNodes);
+      var g = el("g", { class: "node " + cls, style: "--c:" + col }, gNodes);
       el("circle", { cx: f(o.x), cy: f(o.y), r: f(r) }, g);
       var t = el("text", { x: f(lx), y: f(ly), dy: "0.35em", "text-anchor": anchor }, g);
       t.textContent = label;
@@ -171,7 +194,6 @@
       var up = A.y < CY;
       node("anode", A, 12, A.col, A.name, A.x, A.y + (up ? -27 : 28), "middle");
     });
-    el("circle", { cx: CX, cy: f(CY), r: 6, class: "hub" }, gNodes);
 
     svg.addEventListener("click", function (e) {
       if (!e.target.closest || !e.target.closest(".node")) { locked = null; syncPressed(-1); restore(); }
