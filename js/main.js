@@ -9,14 +9,14 @@
   if (!host) return;
 
   var PROJECTS = [
-    ["Durham Heart", "projects/durham-heart.html"],
-    ["Ion thruster", "projects/ion-thruster.html"],
-    ["Climbing robot", "projects/pipe-climbing-robot.html"],
-    ["Traffic optimiser", "projects/traffic-optimiser.html"],
-    ["H₂ safety controller", "projects/hydrogen-safety-controller.html"],
-    ["AECOM", "about.html#experience"],
+    ["Durham Heart", "projects/durham-heart"],
+    ["Ion thruster", "projects/ion-thruster"],
+    ["Climbing robot", "projects/pipe-climbing-robot"],
+    ["Traffic optimiser", "projects/traffic-optimiser"],
+    ["H₂ safety controller", "projects/hydrogen-safety-controller"],
+    ["AECOM", "about#experience"],
     ["Racing drone", "#other"],
-    ["Siemens Energy", "about.html#experience"],
+    ["Siemens Energy", "about#experience"],
     ["Coursework", "#other"]
   ];
   //                                       Heart Thr Robot Traf H2 AECOM Drone Siem CW
