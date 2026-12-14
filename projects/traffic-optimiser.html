@@ -16,7 +16,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../css/style.css?v=10">
+  <link rel="stylesheet" href="../css/style.css?v=12">
 </head>
 <body>
 
@@ -70,7 +70,26 @@
   <p>There are far too many timing combinations to try them all, so particle swarm optimisation (Clerc and Kennedy coefficients) minimises total waiting time under limits such as a minimum green. It converges within about 30 iterations.</p>
 
   <h3>4. Monte Carlo over the uncertainty</h3>
-  <p>The saturation headway, the gap between cars leaving a queue, is itself random (1.8 to 2.2 s), so I ran the whole optimisation 2000 times with sampled inputs to get a distribution of optimal green times.</p>
+  <p>The saturation headway, the gap between cars leaving a queue, is itself random (1.8 to 2.2 s), so I ran the whole optimisation 2000 times with sampled inputs to get a distribution of optimal green times. The core of it in Python:</p>
+<pre class="code"><span class="c"># Queue wait for each direction, given red time R, green time G,
+# arrival rate mu (veh/s per lane) and saturation headway h (s)</span>
+<span class="k">def</span> waitTimes(R, G, mu, h):
+    sigma = (mu * R - (G / h) - 1.5) * R
+    sigma = np.maximum(sigma, 0)
+    <span class="k">return</span> np.where(sigma &gt; 1, sigma * np.log(sigma), 0)
+
+<span class="c"># Monte Carlo: new arrival rates and headway each run, then a fresh swarm</span>
+<span class="k">for</span> s <span class="k">in</span> range(num_samples):                         <span class="c"># 2000 runs</span>
+    current_mu = base_mu * np.random.uniform(0.9, 1.1, size=4)
+    current_h = np.random.uniform(1.8, 2.2)
+    optimizer = ps.single.GlobalBestPSO(n_particles=30, dimensions=4,
+                    options={<span class="k">'c1'</span>: 1.494, <span class="k">'c2'</span>: 1.494, <span class="k">'w'</span>: 0.729},
+                    bounds=(lowerBound, upperBound))
+    cost, pos = optimizer.optimize(
+        <span class="k">lambda</span> x, m=current_mu, h=current_h: minimise(x, m, h),
+        iters=60, verbose=False)
+    all_optimal_times.append(pos)                  <span class="c"># best green times</span>
+    all_minimized_costs.append(cost)</pre>
 </article>
 
 <figure class="fig mid plain">

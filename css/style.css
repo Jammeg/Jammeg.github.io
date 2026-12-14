@@ -146,8 +146,8 @@ h1, h2, h3, h4 { font-weight: 500; letter-spacing: -0.02em; line-height: 1.15; m
 .skillnet .pills button:hover, .skillnet .pills button.hint { border-color: var(--ink); color: var(--ink); }
 .skillnet .pills button.on, .skillnet .pills button.hint2 { background: var(--ink); border-color: var(--ink); color: #fff; }
 .skillnet .pills button:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
-.skillnet .pill-link { display: block; text-align: center; margin-top: 12px; font-size: 14.5px; }
-.skillnet .pill-link[hidden] { display: none; }
+.skillnet .pill-link { display: block; text-align: center; margin-top: 12px; font-size: 14.5px; min-height: 1.6em; }
+.skillnet .pill-link[hidden] { display: block; visibility: hidden; } /* keeps its space so the map never jumps */
 .net-scroll { overflow-x: auto; width: min(1300px, 100vw - 24px); position: relative; left: 50%; transform: translateX(-50%); margin-top: 6px; -webkit-overflow-scrolling: touch; }
 .skillnet .net { display: block; width: 100%; min-width: 900px; height: auto; font-family: inherit; overflow: visible; }
 .net .cloud { opacity: .2; transition: opacity .2s; }

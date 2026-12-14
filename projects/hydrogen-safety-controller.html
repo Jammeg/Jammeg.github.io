@@ -4,11 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Hydrogen lorry safety controller - Jamie Megoran</title>
-  <meta name="description" content="The controller board of a hydrogen leak safety module for a hydrogen-converted HGV engine: sensor input chain, two-layer safety logic, CAN and fail-safe outputs.">
+  <meta name="description" content="The controller board of a hydrogen leak safety module for a hydrogen-converted HGV engine: sensor inputs, rule-based safety logic, CAN and fail-safe outputs, with a concept schematic.">
   <link rel="canonical" href="https://jamiemegoran.com/projects/hydrogen-safety-controller.html">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Hydrogen lorry safety controller">
-  <meta property="og:description" content="The controller board of a hydrogen leak safety module for a hydrogen-converted HGV engine: sensor input chain, two-layer safety logic, CAN and fail-safe outputs.">
+  <meta property="og:description" content="The controller board of a hydrogen leak safety module for a hydrogen-converted HGV engine: sensor inputs, rule-based safety logic, CAN and fail-safe outputs, with a concept schematic.">
   <meta property="og:image" content="https://jamiemegoran.com/img/og-hydrogen.png">
   <meta property="og:url" content="https://jamiemegoran.com/projects/hydrogen-safety-controller.html">
   <meta name="twitter:card" content="summary_large_image">
@@ -16,7 +16,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../css/style.css?v=10">
+  <link rel="stylesheet" href="../css/style.css?v=12">
 </head>
 <body>
 
@@ -28,9 +28,9 @@
 
 <header class="p-head wrap">
   <a class="back" href="../index.html#projects">&larr; All projects</a>
-  <p class="status"><span></span>In progress: detailed design until March 2027</p>
+  <p class="status"><span></span>In progress (December 2026): designing the board now, finishing in March 2027</p>
   <h1>Hydrogen lorry safety controller</h1>
-  <p class="lede">Our design group is converting a lorry's 12.9 litre diesel engine to run on hydrogen, as a kit that could be mass-produced. I own the safety controller: the board that watches for leaks and shuts the hydrogen off if anything goes wrong.</p>
+  <p class="lede">Our design group is converting a lorry's 12.9 litre diesel engine to run on hydrogen, as a kit that could be mass-produced. I&rsquo;m designing the safety controller, the board that watches for leaks and shuts the hydrogen off if anything goes wrong. This page is a snapshot of where it is now.</p>
   <dl class="facts">
     <div><dt>Role</dt><dd>Owner of electrical workstream 2: the safety controller</dd></div>
     <div><dt>Team</dt><dd>Six-person second-year design group</dd></div>
@@ -41,80 +41,518 @@
 
 <div class="stats">
   <div><b>8</b><span>analogue safety inputs</span></div>
-  <div><b>2</b><span>layers of safety logic</span></div>
+  <div><b>2</b><span>CAN buses: crash signal and diagnostics</span></div>
   <div><b>4</b><span>system states, fail-safe outputs</span></div>
 </div>
 
 <article class="prose text">
   <h2>The project</h2>
-  <p>The kit converts a PACCAR MX-13 to hydrogen port fuel injection, with an MGU-K hybrid unit that recovers braking energy, and we are benchmarking it against a battery-electric lorry on cost, emissions and safety. Hydrogen leaks are hard to see and easy to ignite, so the safety module matters more than almost anything else on the vehicle. My board sits in the middle of it: it reads the sensors, decides whether the system is safe, and drives the valve, warnings and engine inhibit.</p>
+  <p>The kit converts a PACCAR MX-13 to hydrogen port fuel injection, with a hybrid unit that recovers braking energy. Hydrogen leaks are hard to see and easy to ignite, so the safety system matters more than almost anything else on the vehicle. My board reads the sensors, decides whether things are safe, and drives the shut-off valve, the warnings and the engine inhibit.</p>
 </article>
 
 <figure class="fig wide plain">
-  <div class="hscroll"><svg viewBox="0 0 1000 470" role="img" aria-label="Block diagram of the safety controller: inputs, input bay, two-layer logic and outputs" font-family="DM Sans, Helvetica, Arial, sans-serif">
-    <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#111"/></marker></defs>
-    <rect width="1000" height="470" fill="#f4f4f2" rx="4"/>
-    <g font-size="12" fill="#9a9a9f" letter-spacing="1">
-      <text x="24" y="34">INPUTS</text><text x="226" y="34">INPUT BAY</text><text x="462" y="34">CONTROLLER (MCU)</text><text x="772" y="34">OUTPUTS</text>
-    </g>
-    <g stroke="#111" stroke-width="1.4" fill="#fff">
-      <rect x="24" y="52" width="160" height="48" rx="4"/>
-      <rect x="24" y="116" width="160" height="48" rx="4"/>
-      <rect x="24" y="180" width="160" height="48" rx="4"/>
-      <rect x="24" y="304" width="160" height="48" rx="4"/>
-      <rect x="226" y="52" width="190" height="176" rx="4" fill="#fafaf9"/>
-      <rect x="244" y="66" width="154" height="40" rx="4"/>
-      <rect x="244" y="122" width="154" height="40" rx="4"/>
-      <rect x="244" y="178" width="154" height="40" rx="4"/>
-      <rect x="226" y="304" width="190" height="48" rx="4"/>
-      <rect x="462" y="52" width="264" height="124" rx="4" fill="#111"/>
-      <rect x="462" y="232" width="264" height="120" rx="4" stroke-dasharray="5 4"/>
-      <rect x="772" y="52" width="204" height="48" rx="4"/>
-      <rect x="772" y="116" width="204" height="48" rx="4"/>
-      <rect x="772" y="180" width="204" height="48" rx="4"/>
-      <rect x="772" y="244" width="204" height="48" rx="4"/>
-      <rect x="462" y="398" width="264" height="48" rx="4" stroke-dasharray="5 4" fill="#fafaf9"/>
-    </g>
-    <g fill="none" stroke="#111" stroke-width="1.4">
-      <path d="M184 76H222M184 140H222M184 204H222M184 328H222" marker-end="url(#a)"/>
-      <path d="M321 106V118M321 162V174" marker-end="url(#a)"/>
-      <path d="M416 140H458M416 328H440V150H458" marker-end="url(#a)"/>
-      <path d="M594 232V180" marker-end="url(#a)"/>
-      <path d="M726 76H768M726 100H750V140H768M726 124H742V204H768M726 152H734V268H768" marker-end="url(#a)"/>
-      <path d="M594 398V356" marker-end="url(#a)"/>
-    </g>
-    <g font-size="15" fill="#111" text-anchor="middle">
-      <text x="104" y="81">6 &#215; H&#8322; sensors</text>
-      <text x="104" y="145">Tank pressure</text>
-      <text x="104" y="209">Tank temperature</text>
-      <text x="104" y="333">Crash signal (CAN)</text>
-      <text x="321" y="91">Differential amplifier</text>
-      <text x="321" y="147">12-bit ADC</text>
-      <text x="321" y="203">Digital filter</text>
-      <text x="321" y="333">CAN receive</text>
-      <text x="594" y="94" fill="#fff">Layer 1: safety logic</text>
-      <text x="594" y="116" fill="#cfcfcf" font-size="13">Normal, fault, warning, shutdown</text>
-      <text x="594" y="136" fill="#cfcfcf" font-size="13">hysteresis, persistence, zone voting</text>
-      <text x="594" y="276">Layer 2: sensor-health model</text>
-      <text x="594" y="298" fill="#6e6e73" font-size="13">Machine learning on all inputs together</text>
-      <text x="594" y="318" fill="#6e6e73" font-size="13">advisory only</text>
-      <text x="584" y="212" font-size="12" fill="#6e6e73" text-anchor="end">advice only</text>
-      <text x="874" y="74">H&#8322; shut-off valve</text><text x="874" y="92" font-size="12" fill="#6e6e73">energise to open</text>
-      <text x="874" y="145">Warning lamp and buzzer</text>
-      <text x="874" y="209">Engine inhibit</text>
-      <text x="874" y="273">CAN diagnostics to ECU</text>
-      <text x="594" y="427" font-size="14">24 V to 3.3 V / 5 V buck supply</text>
-    </g>
-  </svg></div>
-  <figcaption>Controller block diagram. The machine-learning layer can raise an alarm earlier but can never override the rule-based layer.</figcaption>
+  <div class="hscroll"><svg style="min-width:1000px" viewBox="0 0 1340 840" role="img" aria-label="Concept schematic of the hydrogen safety controller in KiCad style: eight analogue inputs with differential amplifiers, the safety microcontroller, two CAN transceivers, four fail-safe low-side output drivers and the 24 V power supply" font-family="Arial, Helvetica, sans-serif">
+<rect width="1340" height="840" fill="#f5f4ef"/>
+<path stroke="#840000" stroke-width="1" fill="none" d="M10 10H1330V830H10ZM24 24H1316V816H24Z"/>
+<text x="131.66666666666669" y="21" font-size="10" fill="#840000" text-anchor="middle" font-weight="normal" stroke="none">1</text>
+<text x="131.66666666666669" y="827" font-size="10" fill="#840000" text-anchor="middle" font-weight="normal" stroke="none">1</text>
+<text x="347.0" y="21" font-size="10" fill="#840000" text-anchor="middle" font-weight="normal" stroke="none">2</text>
+<text x="347.0" y="827" font-size="10" fill="#840000" text-anchor="middle" font-weight="normal" stroke="none">2</text>
+<path stroke="#840000" stroke-width="1" fill="none" d="M239.33333333333334 10v14M239.33333333333334 816v14"/>
+<text x="562.3333333333334" y="21" font-size="10" fill="#840000" text-anchor="middle" font-weight="normal" stroke="none">3</text>
+<text x="562.3333333333334" y="827" font-size="10" fill="#840000" text-anchor="middle" font-weight="normal" stroke="none">3</text>
+<path stroke="#840000" stroke-width="1" fill="none" d="M454.6666666666667 10v14M454.6666666666667 816v14"/>
+<text x="777.6666666666666" y="21" font-size="10" fill="#840000" text-anchor="middle" font-weight="normal" stroke="none">4</text>
+<text x="777.6666666666666" y="827" font-size="10" fill="#840000" text-anchor="middle" font-weight="normal" stroke="none">4</text>
+<path stroke="#840000" stroke-width="1" fill="none" d="M670.0 10v14M670.0 816v14"/>
+<text x="993.0" y="21" font-size="10" fill="#840000" text-anchor="middle" font-weight="normal" stroke="none">5</text>
+<text x="993.0" y="827" font-size="10" fill="#840000" text-anchor="middle" font-weight="normal" stroke="none">5</text>
+<path stroke="#840000" stroke-width="1" fill="none" d="M885.3333333333334 10v14M885.3333333333334 816v14"/>
+<text x="1208.3333333333333" y="21" font-size="10" fill="#840000" text-anchor="middle" font-weight="normal" stroke="none">6</text>
+<text x="1208.3333333333333" y="827" font-size="10" fill="#840000" text-anchor="middle" font-weight="normal" stroke="none">6</text>
+<path stroke="#840000" stroke-width="1" fill="none" d="M1100.6666666666667 10v14M1100.6666666666667 816v14"/>
+<text x="17" y="127.0" font-size="10" fill="#840000" text-anchor="middle" font-weight="normal" stroke="none">A</text>
+<text x="1323" y="127.0" font-size="10" fill="#840000" text-anchor="middle" font-weight="normal" stroke="none">A</text>
+<text x="17" y="325.0" font-size="10" fill="#840000" text-anchor="middle" font-weight="normal" stroke="none">B</text>
+<text x="1323" y="325.0" font-size="10" fill="#840000" text-anchor="middle" font-weight="normal" stroke="none">B</text>
+<path stroke="#840000" stroke-width="1" fill="none" d="M10 222.0h14M1316 222.0h14"/>
+<text x="17" y="523.0" font-size="10" fill="#840000" text-anchor="middle" font-weight="normal" stroke="none">C</text>
+<text x="1323" y="523.0" font-size="10" fill="#840000" text-anchor="middle" font-weight="normal" stroke="none">C</text>
+<path stroke="#840000" stroke-width="1" fill="none" d="M10 420.0h14M1316 420.0h14"/>
+<text x="17" y="721.0" font-size="10" fill="#840000" text-anchor="middle" font-weight="normal" stroke="none">D</text>
+<text x="1323" y="721.0" font-size="10" fill="#840000" text-anchor="middle" font-weight="normal" stroke="none">D</text>
+<path stroke="#840000" stroke-width="1" fill="none" d="M10 618.0h14M1316 618.0h14"/>
+<path stroke="#840000" stroke-width="1.5" fill="#ffffc2" d="M50 80h16v230h-16Z"/>
+<path stroke="#840000" stroke-width="1.5" fill="none" d="M66 90h20"/>
+<text x="74" y="87" font-size="9" fill="#a90000" text-anchor="middle" font-weight="normal" stroke="none">1</text>
+<path stroke="#840000" stroke-width="1.5" fill="none" d="M66 120h20"/>
+<text x="74" y="117" font-size="9" fill="#a90000" text-anchor="middle" font-weight="normal" stroke="none">2</text>
+<path stroke="#840000" stroke-width="1.5" fill="none" d="M66 150h20"/>
+<text x="74" y="147" font-size="9" fill="#a90000" text-anchor="middle" font-weight="normal" stroke="none">3</text>
+<path stroke="#840000" stroke-width="1.5" fill="none" d="M66 180h20"/>
+<text x="74" y="177" font-size="9" fill="#a90000" text-anchor="middle" font-weight="normal" stroke="none">4</text>
+<path stroke="#840000" stroke-width="1.5" fill="none" d="M66 210h20"/>
+<text x="74" y="207" font-size="9" fill="#a90000" text-anchor="middle" font-weight="normal" stroke="none">5</text>
+<path stroke="#840000" stroke-width="1.5" fill="none" d="M66 240h20"/>
+<text x="74" y="237" font-size="9" fill="#a90000" text-anchor="middle" font-weight="normal" stroke="none">6</text>
+<path stroke="#840000" stroke-width="1.5" fill="none" d="M66 270h20"/>
+<text x="74" y="267" font-size="9" fill="#a90000" text-anchor="middle" font-weight="normal" stroke="none">7</text>
+<path stroke="#840000" stroke-width="1.5" fill="none" d="M66 300h20"/>
+<text x="74" y="297" font-size="9" fill="#a90000" text-anchor="middle" font-weight="normal" stroke="none">8</text>
+<text x="58" y="74" font-size="12" fill="#006464" text-anchor="middle" font-weight="normal" stroke="none">J1</text>
+<text x="58" y="324" font-size="11" fill="#006464" text-anchor="middle" font-weight="normal" stroke="none">Sensor inputs</text>
+<path stroke="#008400" stroke-width="1.6" fill="none" d="M86 90L150 90"/>
+<text x="96" y="86" font-size="12" fill="#000" text-anchor="start" font-weight="normal" stroke="none">H2_1</text>
+<path stroke="#008400" stroke-width="1.6" fill="none" d="M86 120L150 120"/>
+<text x="96" y="116" font-size="12" fill="#000" text-anchor="start" font-weight="normal" stroke="none">H2_2</text>
+<path stroke="#008400" stroke-width="1.6" fill="none" d="M86 150L150 150"/>
+<text x="96" y="146" font-size="12" fill="#000" text-anchor="start" font-weight="normal" stroke="none">H2_3</text>
+<path stroke="#008400" stroke-width="1.6" fill="none" d="M86 180L150 180"/>
+<text x="96" y="176" font-size="12" fill="#000" text-anchor="start" font-weight="normal" stroke="none">H2_4</text>
+<path stroke="#008400" stroke-width="1.6" fill="none" d="M86 210L150 210"/>
+<text x="96" y="206" font-size="12" fill="#000" text-anchor="start" font-weight="normal" stroke="none">H2_5</text>
+<path stroke="#008400" stroke-width="1.6" fill="none" d="M86 240L150 240"/>
+<text x="96" y="236" font-size="12" fill="#000" text-anchor="start" font-weight="normal" stroke="none">H2_6</text>
+<path stroke="#008400" stroke-width="1.6" fill="none" d="M86 270L150 270"/>
+<text x="96" y="266" font-size="12" fill="#000" text-anchor="start" font-weight="normal" stroke="none">P_TANK</text>
+<path stroke="#008400" stroke-width="1.6" fill="none" d="M86 300L150 300"/>
+<text x="96" y="296" font-size="12" fill="#000" text-anchor="start" font-weight="normal" stroke="none">T_TANK</text>
+<path stroke="#840000" stroke-width="1.5" fill="#ffffc2" d="M50 350h16v100h-16Z"/>
+<path stroke="#840000" stroke-width="1.5" fill="none" d="M66 360h20"/>
+<text x="74" y="357" font-size="9" fill="#a90000" text-anchor="middle" font-weight="normal" stroke="none">1</text>
+<path stroke="#840000" stroke-width="1.5" fill="none" d="M66 400h20"/>
+<text x="74" y="397" font-size="9" fill="#a90000" text-anchor="middle" font-weight="normal" stroke="none">2</text>
+<path stroke="#840000" stroke-width="1.5" fill="none" d="M66 440h20"/>
+<text x="74" y="437" font-size="9" fill="#a90000" text-anchor="middle" font-weight="normal" stroke="none">3</text>
+<text x="58" y="344" font-size="12" fill="#006464" text-anchor="middle" font-weight="normal" stroke="none">J2</text>
+<text x="58" y="464" font-size="11" fill="#006464" text-anchor="middle" font-weight="normal" stroke="none">Sensor supply</text>
+<path stroke="#008400" stroke-width="1.6" fill="none" d="M86 360L150 360"/>
+<text x="96" y="356" font-size="12" fill="#000" text-anchor="start" font-weight="normal" stroke="none">+5V_SENS</text>
+<path stroke="#008400" stroke-width="1.6" fill="none" d="M86 400L150 400"/>
+<text x="96" y="396" font-size="12" fill="#000" text-anchor="start" font-weight="normal" stroke="none">SENS_RTN</text>
+<path stroke="#008400" stroke-width="1.6" fill="none" d="M86 440L110 440L110 446"/>
+<path stroke="#840000" stroke-width="1.5" fill="none" d="M110 446v8M101 454h18L110 462Z"/>
+<text x="200" y="62" font-size="12" fill="#0000c2" text-anchor="start" font-weight="normal" stroke="none">Channel 1 of 8</text>
+<path stroke="#008400" stroke-width="1.6" fill="none" d="M200 140L250 140"/>
+<text x="200" y="136" font-size="12" fill="#000" text-anchor="start" font-weight="normal" stroke="none">H2_1</text>
+<circle cx="225" cy="140" r="3" fill="#008400"/>
+<path stroke="#840000" stroke-width="1.5" fill="none" d="M225 140V163.0M225 177.0V200"/>
+<path stroke="#840000" stroke-width="1.5" fill="#ffffc2" d="M217 177.0h16L225 163.0Z"/>
+<path stroke="#840000" stroke-width="1.5" fill="none" d="M217 163.0h16M217 163.0l-3 4M233 163.0l3 -4"/>
+<text x="212" y="168.0" font-size="11" fill="#006464" text-anchor="end" font-weight="normal" stroke="none">D1</text>
+<text x="212" y="182.0" font-size="11" fill="#006464" text-anchor="end" font-weight="normal" stroke="none">TVS</text>
+<path stroke="#840000" stroke-width="1.5" fill="none" d="M225 200v8M216 208h18L225 216Z"/>
+<path stroke="#840000" stroke-width="1.5" fill="none" d="M250 140H266.0M294.0 140H310"/>
+<path stroke="#840000" stroke-width="1.5" fill="#ffffc2" d="M266.0 135h28v10h-28Z"/>
+<text x="280.0" y="130" font-size="11" fill="#006464" text-anchor="middle" font-weight="normal" stroke="none">R1</text>
+<text x="280.0" y="159" font-size="11" fill="#006464" text-anchor="middle" font-weight="normal" stroke="none">10k</text>
+<path stroke="#008400" stroke-width="1.6" fill="none" d="M310 140L330 140L330 150L370 150"/>
+<circle cx="330" cy="150" r="3" fill="#008400"/>
+<path stroke="#840000" stroke-width="1.5" fill="none" d="M330 150V169.0M330 197.0V216"/>
+<path stroke="#840000" stroke-width="1.5" fill="#ffffc2" d="M325 169.0h10v28h-10Z"/>
+<text x="320" y="181.0" font-size="11" fill="#006464" text-anchor="end" font-weight="normal" stroke="none">R3</text>
+<text x="320" y="195.0" font-size="11" fill="#006464" text-anchor="end" font-weight="normal" stroke="none">10k</text>
+<path stroke="#840000" stroke-width="1.5" fill="none" d="M330 216v8M321 224h18L330 232Z"/>
+<path stroke="#008400" stroke-width="1.6" fill="none" d="M200 270L250 270"/>
+<text x="200" y="266" font-size="12" fill="#000" text-anchor="start" font-weight="normal" stroke="none">SENS_RTN</text>
+<path stroke="#840000" stroke-width="1.5" fill="none" d="M250 270H266.0M294.0 270H310"/>
+<path stroke="#840000" stroke-width="1.5" fill="#ffffc2" d="M266.0 265h28v10h-28Z"/>
+<text x="280.0" y="260" font-size="11" fill="#006464" text-anchor="middle" font-weight="normal" stroke="none">R2</text>
+<text x="280.0" y="289" font-size="11" fill="#006464" text-anchor="middle" font-weight="normal" stroke="none">10k</text>
+<path stroke="#008400" stroke-width="1.6" fill="none" d="M310 270L350 270L350 190L370 190"/>
+<circle cx="350" cy="270" r="3" fill="#008400"/>
+<path stroke="#840000" stroke-width="1.5" fill="none" d="M350 270H386.0M414.0 270H450"/>
+<path stroke="#840000" stroke-width="1.5" fill="#ffffc2" d="M386.0 265h28v10h-28Z"/>
+<text x="400.0" y="260" font-size="11" fill="#006464" text-anchor="middle" font-weight="normal" stroke="none">R4</text>
+<text x="400.0" y="289" font-size="11" fill="#006464" text-anchor="middle" font-weight="normal" stroke="none">10k</text>
+<path stroke="#008400" stroke-width="1.6" fill="none" d="M450 270L470 270L470 170"/>
+<circle cx="470" cy="170" r="3" fill="#008400"/>
+<path stroke="#840000" stroke-width="1.5" fill="#ffffc2" d="M370 130V210L440 170Z"/>
+<path stroke="#840000" stroke-width="1.3" fill="none" d="M376 150h8M380 146v8M376 190h8"/>
+<text x="400" y="124" font-size="12" fill="#006464" text-anchor="middle" font-weight="normal" stroke="none">U2A</text>
+<text x="408" y="228" font-size="11" fill="#006464" text-anchor="middle" font-weight="normal" stroke="none">Opamp_Quad</text>
+<path stroke="#008400" stroke-width="1.6" fill="none" d="M440 170L470 170"/>
+<path stroke="#840000" stroke-width="1.5" fill="none" d="M470 170H481.0M509.0 170H520"/>
+<path stroke="#840000" stroke-width="1.5" fill="#ffffc2" d="M481.0 165h28v10h-28Z"/>
+<text x="495.0" y="160" font-size="11" fill="#006464" text-anchor="middle" font-weight="normal" stroke="none">R5</text>
+<text x="495.0" y="189" font-size="11" fill="#006464" text-anchor="middle" font-weight="normal" stroke="none">1k</text>
+<path stroke="#008400" stroke-width="1.6" fill="none" d="M520 170L600 170"/>
+<circle cx="535" cy="170" r="3" fill="#008400"/>
+<path stroke="#840000" stroke-width="1.8" fill="none" d="M535 170V198.0M535 204.0V232M525 198.0h20M525 204.0h20"/>
+<text x="549" y="199.0" font-size="11" fill="#006464" text-anchor="start" font-weight="normal" stroke="none">C1</text>
+<text x="549" y="213.0" font-size="11" fill="#006464" text-anchor="start" font-weight="normal" stroke="none">100n</text>
+<path stroke="#840000" stroke-width="1.5" fill="none" d="M535 232v8M526 240h18L535 248Z"/>
+<text x="548" y="166" font-size="12" fill="#000" text-anchor="start" font-weight="normal" stroke="none">ADC_H2_1</text>
+<text x="200" y="318" font-size="12" fill="#0000c2" text-anchor="start" font-weight="normal" stroke="none">gain 1, filter corner about 1.6 kHz</text>
+<text x="200" y="336" font-size="12" fill="#0000c2" text-anchor="start" font-weight="normal" stroke="none">channels 2-8 repeat this (U2B-U2D, U3A-U3D)</text>
+<path stroke="#840000" stroke-width="1.5" fill="#ffffc2" d="M720 90h210v310h-210Z"/>
+<text x="720" y="82" font-size="12" fill="#006464" text-anchor="start" font-weight="normal" stroke="none">U1</text>
+<text x="720" y="430" font-size="12" fill="#006464" text-anchor="start" font-weight="normal" stroke="none">S32K3xx</text>
+<path stroke="#840000" stroke-width="1.5" fill="none" d="M700 120h20"/>
+<text x="726" y="124" font-size="11" fill="#006464" text-anchor="start" font-weight="normal" stroke="none">ADC_IN0</text>
+<text x="710" y="117" font-size="9" fill="#a90000" text-anchor="middle" font-weight="normal" stroke="none">10</text>
+<path stroke="#840000" stroke-width="1.5" fill="none" d="M700 150h20"/>
+<text x="726" y="154" font-size="11" fill="#006464" text-anchor="start" font-weight="normal" stroke="none">ADC_IN1</text>
+<text x="710" y="147" font-size="9" fill="#a90000" text-anchor="middle" font-weight="normal" stroke="none">11</text>
+<path stroke="#840000" stroke-width="1.5" fill="none" d="M700 180h20"/>
+<text x="726" y="184" font-size="11" fill="#006464" text-anchor="start" font-weight="normal" stroke="none">ADC_IN2</text>
+<text x="710" y="177" font-size="9" fill="#a90000" text-anchor="middle" font-weight="normal" stroke="none">12</text>
+<path stroke="#840000" stroke-width="1.5" fill="none" d="M700 210h20"/>
+<text x="726" y="214" font-size="11" fill="#006464" text-anchor="start" font-weight="normal" stroke="none">ADC_IN3</text>
+<text x="710" y="207" font-size="9" fill="#a90000" text-anchor="middle" font-weight="normal" stroke="none">13</text>
+<path stroke="#840000" stroke-width="1.5" fill="none" d="M700 240h20"/>
+<text x="726" y="244" font-size="11" fill="#006464" text-anchor="start" font-weight="normal" stroke="none">ADC_IN4</text>
+<text x="710" y="237" font-size="9" fill="#a90000" text-anchor="middle" font-weight="normal" stroke="none">14</text>
+<path stroke="#840000" stroke-width="1.5" fill="none" d="M700 270h20"/>
+<text x="726" y="274" font-size="11" fill="#006464" text-anchor="start" font-weight="normal" stroke="none">ADC_IN5</text>
+<text x="710" y="267" font-size="9" fill="#a90000" text-anchor="middle" font-weight="normal" stroke="none">15</text>
+<path stroke="#840000" stroke-width="1.5" fill="none" d="M700 300h20"/>
+<text x="726" y="304" font-size="11" fill="#006464" text-anchor="start" font-weight="normal" stroke="none">ADC_IN6</text>
+<text x="710" y="297" font-size="9" fill="#a90000" text-anchor="middle" font-weight="normal" stroke="none">16</text>
+<path stroke="#840000" stroke-width="1.5" fill="none" d="M700 330h20"/>
+<text x="726" y="334" font-size="11" fill="#006464" text-anchor="start" font-weight="normal" stroke="none">ADC_IN7</text>
+<text x="710" y="327" font-size="9" fill="#a90000" text-anchor="middle" font-weight="normal" stroke="none">17</text>
+<path stroke="#840000" stroke-width="1.5" fill="none" d="M930 110h20"/>
+<text x="924" y="114" font-size="11" fill="#006464" text-anchor="end" font-weight="normal" stroke="none">CAN0_TX</text>
+<text x="940" y="107" font-size="9" fill="#a90000" text-anchor="middle" font-weight="normal" stroke="none">40</text>
+<path stroke="#840000" stroke-width="1.5" fill="none" d="M930 150h20"/>
+<text x="924" y="154" font-size="11" fill="#006464" text-anchor="end" font-weight="normal" stroke="none">CAN0_RX</text>
+<text x="940" y="147" font-size="9" fill="#a90000" text-anchor="middle" font-weight="normal" stroke="none">41</text>
+<path stroke="#840000" stroke-width="1.5" fill="none" d="M930 220h20"/>
+<text x="924" y="224" font-size="11" fill="#006464" text-anchor="end" font-weight="normal" stroke="none">CAN1_TX</text>
+<text x="940" y="217" font-size="9" fill="#a90000" text-anchor="middle" font-weight="normal" stroke="none">42</text>
+<path stroke="#840000" stroke-width="1.5" fill="none" d="M930 260h20"/>
+<text x="924" y="264" font-size="11" fill="#006464" text-anchor="end" font-weight="normal" stroke="none">CAN1_RX</text>
+<text x="940" y="257" font-size="9" fill="#a90000" text-anchor="middle" font-weight="normal" stroke="none">43</text>
+<path stroke="#840000" stroke-width="1.5" fill="none" d="M930 300h20"/>
+<text x="924" y="304" font-size="11" fill="#006464" text-anchor="end" font-weight="normal" stroke="none">VALVE_EN</text>
+<text x="940" y="297" font-size="9" fill="#a90000" text-anchor="middle" font-weight="normal" stroke="none">50</text>
+<path stroke="#840000" stroke-width="1.5" fill="none" d="M930 325h20"/>
+<text x="924" y="329" font-size="11" fill="#006464" text-anchor="end" font-weight="normal" stroke="none">LAMP_EN</text>
+<text x="940" y="322" font-size="9" fill="#a90000" text-anchor="middle" font-weight="normal" stroke="none">51</text>
+<path stroke="#840000" stroke-width="1.5" fill="none" d="M930 350h20"/>
+<text x="924" y="354" font-size="11" fill="#006464" text-anchor="end" font-weight="normal" stroke="none">BUZ_EN</text>
+<text x="940" y="347" font-size="9" fill="#a90000" text-anchor="middle" font-weight="normal" stroke="none">52</text>
+<path stroke="#840000" stroke-width="1.5" fill="none" d="M930 375h20"/>
+<text x="924" y="379" font-size="11" fill="#006464" text-anchor="end" font-weight="normal" stroke="none">INHIBIT</text>
+<text x="940" y="372" font-size="9" fill="#a90000" text-anchor="middle" font-weight="normal" stroke="none">53</text>
+<path stroke="#840000" stroke-width="1.5" fill="none" d="M790 70v20"/>
+<text x="790" y="105" font-size="11" fill="#006464" text-anchor="middle" font-weight="normal" stroke="none">VDD</text>
+<text x="794" y="80" font-size="9" fill="#a90000" text-anchor="start" font-weight="normal" stroke="none">1</text>
+<path stroke="#840000" stroke-width="1.5" fill="none" d="M860 70v20"/>
+<text x="860" y="105" font-size="11" fill="#006464" text-anchor="middle" font-weight="normal" stroke="none">VDDA</text>
+<text x="864" y="80" font-size="9" fill="#a90000" text-anchor="start" font-weight="normal" stroke="none">2</text>
+<path stroke="#840000" stroke-width="1.5" fill="none" d="M825 400v20"/>
+<text x="825" y="393" font-size="11" fill="#006464" text-anchor="middle" font-weight="normal" stroke="none">VSS</text>
+<text x="829" y="412" font-size="9" fill="#a90000" text-anchor="start" font-weight="normal" stroke="none">30</text>
+<text x="825.0" y="285" font-size="13" fill="#840000" text-anchor="middle" font-weight="bold" stroke="none">Safety MCU</text>
+<path stroke="#840000" stroke-width="1.5" fill="none" d="M790 70v-10M782 60h16"/>
+<text x="790" y="55" font-size="12" fill="#840000" text-anchor="middle" font-weight="normal" stroke="none">+3V3</text>
+<path stroke="#840000" stroke-width="1.5" fill="none" d="M860 70v-10M852 60h16"/>
+<text x="860" y="55" font-size="12" fill="#840000" text-anchor="middle" font-weight="normal" stroke="none">+3V3</text>
+<path stroke="#840000" stroke-width="1.5" fill="none" d="M825 420v8M816 428h18L825 436Z"/>
+<path stroke="#008400" stroke-width="1.6" fill="none" d="M620 120L700 120"/>
+<text x="624" y="116" font-size="12" fill="#000" text-anchor="start" font-weight="normal" stroke="none">ADC_H2_1</text>
+<path stroke="#008400" stroke-width="1.6" fill="none" d="M620 150L700 150"/>
+<text x="624" y="146" font-size="12" fill="#000" text-anchor="start" font-weight="normal" stroke="none">ADC_H2_2</text>
+<path stroke="#008400" stroke-width="1.6" fill="none" d="M620 180L700 180"/>
+<text x="624" y="176" font-size="12" fill="#000" text-anchor="start" font-weight="normal" stroke="none">ADC_H2_3</text>
+<path stroke="#008400" stroke-width="1.6" fill="none" d="M620 210L700 210"/>
+<text x="624" y="206" font-size="12" fill="#000" text-anchor="start" font-weight="normal" stroke="none">ADC_H2_4</text>
+<path stroke="#008400" stroke-width="1.6" fill="none" d="M620 240L700 240"/>
+<text x="624" y="236" font-size="12" fill="#000" text-anchor="start" font-weight="normal" stroke="none">ADC_H2_5</text>
+<path stroke="#008400" stroke-width="1.6" fill="none" d="M620 270L700 270"/>
+<text x="624" y="266" font-size="12" fill="#000" text-anchor="start" font-weight="normal" stroke="none">ADC_H2_6</text>
+<path stroke="#008400" stroke-width="1.6" fill="none" d="M620 300L700 300"/>
+<text x="624" y="296" font-size="12" fill="#000" text-anchor="start" font-weight="normal" stroke="none">ADC_P_TANK</text>
+<path stroke="#008400" stroke-width="1.6" fill="none" d="M620 330L700 330"/>
+<text x="624" y="326" font-size="12" fill="#000" text-anchor="start" font-weight="normal" stroke="none">ADC_T_TANK</text>
+<text x="720" y="462" font-size="12" fill="#0000c2" text-anchor="start" font-weight="normal" stroke="none">100n decoupling on every VDD pin</text>
+<path stroke="#840000" stroke-width="1.5" fill="#ffffc2" d="M1010 90h100v80h-100Z"/>
+<text x="1010" y="82" font-size="12" fill="#006464" text-anchor="start" font-weight="normal" stroke="none">U4</text>
+<text x="1010" y="186" font-size="12" fill="#006464" text-anchor="start" font-weight="normal" stroke="none"></text>
+<path stroke="#840000" stroke-width="1.5" fill="none" d="M990 110h20"/>
+<text x="1016" y="114" font-size="11" fill="#006464" text-anchor="start" font-weight="normal" stroke="none">TXD</text>
+<text x="1000" y="107" font-size="9" fill="#a90000" text-anchor="middle" font-weight="normal" stroke="none">1</text>
+<path stroke="#840000" stroke-width="1.5" fill="none" d="M990 150h20"/>
+<text x="1016" y="154" font-size="11" fill="#006464" text-anchor="start" font-weight="normal" stroke="none">RXD</text>
+<text x="1000" y="147" font-size="9" fill="#a90000" text-anchor="middle" font-weight="normal" stroke="none">4</text>
+<path stroke="#840000" stroke-width="1.5" fill="none" d="M1110 110h20"/>
+<text x="1104" y="114" font-size="11" fill="#006464" text-anchor="end" font-weight="normal" stroke="none">CANH</text>
+<text x="1120" y="107" font-size="9" fill="#a90000" text-anchor="middle" font-weight="normal" stroke="none">7</text>
+<path stroke="#840000" stroke-width="1.5" fill="none" d="M1110 150h20"/>
+<text x="1104" y="154" font-size="11" fill="#006464" text-anchor="end" font-weight="normal" stroke="none">CANL</text>
+<text x="1120" y="147" font-size="9" fill="#a90000" text-anchor="middle" font-weight="normal" stroke="none">6</text>
+<text x="1060" y="135" font-size="11" fill="#840000" text-anchor="middle" font-weight="bold" stroke="none">CAN FD</text>
+<path stroke="#008400" stroke-width="1.6" fill="none" d="M950 110L990 110"/>
+<path stroke="#008400" stroke-width="1.6" fill="none" d="M950 150L990 150"/>
+<path stroke="#008400" stroke-width="1.6" fill="none" d="M1130 110L1220 110"/>
+<path stroke="#008400" stroke-width="1.6" fill="none" d="M1130 150L1220 150"/>
+<circle cx="1170" cy="110" r="3" fill="#008400"/>
+<circle cx="1170" cy="150" r="3" fill="#008400"/>
+<path stroke="#840000" stroke-width="1.5" fill="none" d="M1170 110V116.0M1170 144.0V150"/>
+<path stroke="#840000" stroke-width="1.5" fill="#ffffc2" d="M1165 116.0h10v28h-10Z"/>
+<text x="1180" y="128.0" font-size="11" fill="#006464" text-anchor="start" font-weight="normal" stroke="none">R6</text>
+<text x="1180" y="142.0" font-size="11" fill="#006464" text-anchor="start" font-weight="normal" stroke="none">120</text>
+<path stroke="#840000" stroke-width="1.5" fill="#ffffc2" d="M1240 100h16v60h-16Z"/>
+<path stroke="#840000" stroke-width="1.5" fill="none" d="M1220 110h20"/>
+<text x="1230" y="107" font-size="9" fill="#a90000" text-anchor="middle" font-weight="normal" stroke="none">1</text>
+<path stroke="#840000" stroke-width="1.5" fill="none" d="M1220 150h20"/>
+<text x="1230" y="147" font-size="9" fill="#a90000" text-anchor="middle" font-weight="normal" stroke="none">2</text>
+<text x="1248" y="94" font-size="12" fill="#006464" text-anchor="middle" font-weight="normal" stroke="none">J3</text>
+<text x="1262" y="176" font-size="11" fill="#006464" text-anchor="end" font-weight="normal" stroke="none">CAN1: crash signal</text>
+<path stroke="#840000" stroke-width="1.5" fill="#ffffc2" d="M1010 200h100v80h-100Z"/>
+<text x="1010" y="192" font-size="12" fill="#006464" text-anchor="start" font-weight="normal" stroke="none">U5</text>
+<text x="1010" y="296" font-size="12" fill="#006464" text-anchor="start" font-weight="normal" stroke="none"></text>
+<path stroke="#840000" stroke-width="1.5" fill="none" d="M990 220h20"/>
+<text x="1016" y="224" font-size="11" fill="#006464" text-anchor="start" font-weight="normal" stroke="none">TXD</text>
+<text x="1000" y="217" font-size="9" fill="#a90000" text-anchor="middle" font-weight="normal" stroke="none">1</text>
+<path stroke="#840000" stroke-width="1.5" fill="none" d="M990 260h20"/>
+<text x="1016" y="264" font-size="11" fill="#006464" text-anchor="start" font-weight="normal" stroke="none">RXD</text>
+<text x="1000" y="257" font-size="9" fill="#a90000" text-anchor="middle" font-weight="normal" stroke="none">4</text>
+<path stroke="#840000" stroke-width="1.5" fill="none" d="M1110 220h20"/>
+<text x="1104" y="224" font-size="11" fill="#006464" text-anchor="end" font-weight="normal" stroke="none">CANH</text>
+<text x="1120" y="217" font-size="9" fill="#a90000" text-anchor="middle" font-weight="normal" stroke="none">7</text>
+<path stroke="#840000" stroke-width="1.5" fill="none" d="M1110 260h20"/>
+<text x="1104" y="264" font-size="11" fill="#006464" text-anchor="end" font-weight="normal" stroke="none">CANL</text>
+<text x="1120" y="257" font-size="9" fill="#a90000" text-anchor="middle" font-weight="normal" stroke="none">6</text>
+<text x="1060" y="245" font-size="11" fill="#840000" text-anchor="middle" font-weight="bold" stroke="none">CAN FD</text>
+<path stroke="#008400" stroke-width="1.6" fill="none" d="M950 220L990 220"/>
+<path stroke="#008400" stroke-width="1.6" fill="none" d="M950 260L990 260"/>
+<path stroke="#008400" stroke-width="1.6" fill="none" d="M1130 220L1220 220"/>
+<path stroke="#008400" stroke-width="1.6" fill="none" d="M1130 260L1220 260"/>
+<circle cx="1170" cy="220" r="3" fill="#008400"/>
+<circle cx="1170" cy="260" r="3" fill="#008400"/>
+<path stroke="#840000" stroke-width="1.5" fill="none" d="M1170 220V226.0M1170 254.0V260"/>
+<path stroke="#840000" stroke-width="1.5" fill="#ffffc2" d="M1165 226.0h10v28h-10Z"/>
+<text x="1180" y="238.0" font-size="11" fill="#006464" text-anchor="start" font-weight="normal" stroke="none">R7</text>
+<text x="1180" y="252.0" font-size="11" fill="#006464" text-anchor="start" font-weight="normal" stroke="none">120</text>
+<path stroke="#840000" stroke-width="1.5" fill="#ffffc2" d="M1240 210h16v60h-16Z"/>
+<path stroke="#840000" stroke-width="1.5" fill="none" d="M1220 220h20"/>
+<text x="1230" y="217" font-size="9" fill="#a90000" text-anchor="middle" font-weight="normal" stroke="none">1</text>
+<path stroke="#840000" stroke-width="1.5" fill="none" d="M1220 260h20"/>
+<text x="1230" y="257" font-size="9" fill="#a90000" text-anchor="middle" font-weight="normal" stroke="none">2</text>
+<text x="1248" y="204" font-size="12" fill="#006464" text-anchor="middle" font-weight="normal" stroke="none">J4</text>
+<text x="1262" y="286" font-size="11" fill="#006464" text-anchor="end" font-weight="normal" stroke="none">CAN2: diagnostics to ECU</text>
+<text x="990" y="330" font-size="12" fill="#0000c2" text-anchor="start" font-weight="normal" stroke="none">termination fitted when the board ends the bus</text>
+<text x="990" y="348" font-size="12" fill="#0000c2" text-anchor="start" font-weight="normal" stroke="none">counter, checksum and timeout on the crash message</text>
+<path stroke="#008400" stroke-width="1.6" fill="none" d="M640 600L724 600"/>
+<text x="642" y="596" font-size="12" fill="#000" text-anchor="start" font-weight="normal" stroke="none">VALVE_EN</text>
+<circle cx="710" cy="600" r="3" fill="#008400"/>
+<path stroke="#840000" stroke-width="1.5" fill="none" d="M710 600V616.0M710 644.0V660"/>
+<path stroke="#840000" stroke-width="1.5" fill="#ffffc2" d="M705 616.0h10v28h-10Z"/>
+<text x="700" y="628.0" font-size="11" fill="#006464" text-anchor="end" font-weight="normal" stroke="none">R10</text>
+<text x="700" y="642.0" font-size="11" fill="#006464" text-anchor="end" font-weight="normal" stroke="none">100k</text>
+<path stroke="#840000" stroke-width="1.5" fill="none" d="M710 660v8M701 668h18L710 676Z"/>
+<path stroke="#840000" stroke-width="1.5" fill="none" d="M724 586v28M730 584v8M730 596v8M730 608v8M730 588h20V560M730 612h20V640M730 600h20V612"/>
+<path stroke="#840000" stroke-width="1.5" fill="#840000" d="M731 600l7 -4v8Z"/>
+<text x="764" y="632" font-size="11" fill="#006464" text-anchor="start" font-weight="normal" stroke="none">Q1</text>
+<text x="764" y="646" font-size="11" fill="#006464" text-anchor="start" font-weight="normal" stroke="none">N-MOSFET</text>
+<path stroke="#840000" stroke-width="1.5" fill="none" d="M750 640v8M741 648h18L750 656Z"/>
+<path stroke="#008400" stroke-width="1.6" fill="none" d="M750 560L770 560"/>
+<circle cx="750" cy="560" r="3" fill="#008400"/>
+<path stroke="#840000" stroke-width="1.5" fill="none" d="M750 520V533.0M750 547.0V560"/>
+<path stroke="#840000" stroke-width="1.5" fill="#ffffc2" d="M742 547.0h16L750 533.0Z"/>
+<path stroke="#840000" stroke-width="1.5" fill="none" d="M742 533.0h16"/>
+<text x="737" y="538.0" font-size="11" fill="#006464" text-anchor="end" font-weight="normal" stroke="none">D10</text>
+<text x="737" y="552.0" font-size="11" fill="#006464" text-anchor="end" font-weight="normal" stroke="none"></text>
+<path stroke="#008400" stroke-width="1.6" fill="none" d="M750 520L770 520"/>
+<circle cx="750" cy="520" r="3" fill="#008400"/>
+<path stroke="#008400" stroke-width="1.6" fill="none" d="M750 520L750 508"/>
+<path stroke="#840000" stroke-width="1.5" fill="none" d="M750 508v-10M742 498h16"/>
+<text x="750" y="493" font-size="12" fill="#840000" text-anchor="middle" font-weight="normal" stroke="none">+24V</text>
+<path stroke="#840000" stroke-width="1.5" fill="#ffffc2" d="M790 510h16v60h-16Z"/>
+<path stroke="#840000" stroke-width="1.5" fill="none" d="M770 520h20"/>
+<text x="780" y="517" font-size="9" fill="#a90000" text-anchor="middle" font-weight="normal" stroke="none">1</text>
+<path stroke="#840000" stroke-width="1.5" fill="none" d="M770 560h20"/>
+<text x="780" y="557" font-size="9" fill="#a90000" text-anchor="middle" font-weight="normal" stroke="none">2</text>
+<text x="798" y="504" font-size="12" fill="#006464" text-anchor="middle" font-weight="normal" stroke="none">J5</text>
+<text x="798" y="586" font-size="11" fill="#006464" text-anchor="middle" font-weight="normal" stroke="none">H2 valve</text>
+<path stroke="#008400" stroke-width="1.6" fill="none" d="M805 600L889 600"/>
+<text x="807" y="596" font-size="12" fill="#000" text-anchor="start" font-weight="normal" stroke="none">LAMP_EN</text>
+<circle cx="875" cy="600" r="3" fill="#008400"/>
+<path stroke="#840000" stroke-width="1.5" fill="none" d="M875 600V616.0M875 644.0V660"/>
+<path stroke="#840000" stroke-width="1.5" fill="#ffffc2" d="M870 616.0h10v28h-10Z"/>
+<text x="865" y="628.0" font-size="11" fill="#006464" text-anchor="end" font-weight="normal" stroke="none">R11</text>
+<text x="865" y="642.0" font-size="11" fill="#006464" text-anchor="end" font-weight="normal" stroke="none">100k</text>
+<path stroke="#840000" stroke-width="1.5" fill="none" d="M875 660v8M866 668h18L875 676Z"/>
+<path stroke="#840000" stroke-width="1.5" fill="none" d="M889 586v28M895 584v8M895 596v8M895 608v8M895 588h20V560M895 612h20V640M895 600h20V612"/>
+<path stroke="#840000" stroke-width="1.5" fill="#840000" d="M896 600l7 -4v8Z"/>
+<text x="929" y="632" font-size="11" fill="#006464" text-anchor="start" font-weight="normal" stroke="none">Q2</text>
+<text x="929" y="646" font-size="11" fill="#006464" text-anchor="start" font-weight="normal" stroke="none">N-MOSFET</text>
+<path stroke="#840000" stroke-width="1.5" fill="none" d="M915 640v8M906 648h18L915 656Z"/>
+<path stroke="#008400" stroke-width="1.6" fill="none" d="M915 560L935 560"/>
+<circle cx="915" cy="560" r="3" fill="#008400"/>
+<path stroke="#840000" stroke-width="1.5" fill="none" d="M915 520V533.0M915 547.0V560"/>
+<path stroke="#840000" stroke-width="1.5" fill="#ffffc2" d="M907 547.0h16L915 533.0Z"/>
+<path stroke="#840000" stroke-width="1.5" fill="none" d="M907 533.0h16"/>
+<text x="902" y="538.0" font-size="11" fill="#006464" text-anchor="end" font-weight="normal" stroke="none">D11</text>
+<text x="902" y="552.0" font-size="11" fill="#006464" text-anchor="end" font-weight="normal" stroke="none"></text>
+<path stroke="#008400" stroke-width="1.6" fill="none" d="M915 520L935 520"/>
+<circle cx="915" cy="520" r="3" fill="#008400"/>
+<path stroke="#008400" stroke-width="1.6" fill="none" d="M915 520L915 508"/>
+<path stroke="#840000" stroke-width="1.5" fill="none" d="M915 508v-10M907 498h16"/>
+<text x="915" y="493" font-size="12" fill="#840000" text-anchor="middle" font-weight="normal" stroke="none">+24V</text>
+<path stroke="#840000" stroke-width="1.5" fill="#ffffc2" d="M955 510h16v60h-16Z"/>
+<path stroke="#840000" stroke-width="1.5" fill="none" d="M935 520h20"/>
+<text x="945" y="517" font-size="9" fill="#a90000" text-anchor="middle" font-weight="normal" stroke="none">1</text>
+<path stroke="#840000" stroke-width="1.5" fill="none" d="M935 560h20"/>
+<text x="945" y="557" font-size="9" fill="#a90000" text-anchor="middle" font-weight="normal" stroke="none">2</text>
+<text x="963" y="504" font-size="12" fill="#006464" text-anchor="middle" font-weight="normal" stroke="none">J6</text>
+<text x="963" y="586" font-size="11" fill="#006464" text-anchor="middle" font-weight="normal" stroke="none">Warning lamp</text>
+<path stroke="#008400" stroke-width="1.6" fill="none" d="M970 600L1054 600"/>
+<text x="972" y="596" font-size="12" fill="#000" text-anchor="start" font-weight="normal" stroke="none">BUZ_EN</text>
+<circle cx="1040" cy="600" r="3" fill="#008400"/>
+<path stroke="#840000" stroke-width="1.5" fill="none" d="M1040 600V616.0M1040 644.0V660"/>
+<path stroke="#840000" stroke-width="1.5" fill="#ffffc2" d="M1035 616.0h10v28h-10Z"/>
+<text x="1030" y="628.0" font-size="11" fill="#006464" text-anchor="end" font-weight="normal" stroke="none">R12</text>
+<text x="1030" y="642.0" font-size="11" fill="#006464" text-anchor="end" font-weight="normal" stroke="none">100k</text>
+<path stroke="#840000" stroke-width="1.5" fill="none" d="M1040 660v8M1031 668h18L1040 676Z"/>
+<path stroke="#840000" stroke-width="1.5" fill="none" d="M1054 586v28M1060 584v8M1060 596v8M1060 608v8M1060 588h20V560M1060 612h20V640M1060 600h20V612"/>
+<path stroke="#840000" stroke-width="1.5" fill="#840000" d="M1061 600l7 -4v8Z"/>
+<text x="1094" y="632" font-size="11" fill="#006464" text-anchor="start" font-weight="normal" stroke="none">Q3</text>
+<text x="1094" y="646" font-size="11" fill="#006464" text-anchor="start" font-weight="normal" stroke="none">N-MOSFET</text>
+<path stroke="#840000" stroke-width="1.5" fill="none" d="M1080 640v8M1071 648h18L1080 656Z"/>
+<path stroke="#008400" stroke-width="1.6" fill="none" d="M1080 560L1100 560"/>
+<circle cx="1080" cy="560" r="3" fill="#008400"/>
+<path stroke="#840000" stroke-width="1.5" fill="none" d="M1080 520V533.0M1080 547.0V560"/>
+<path stroke="#840000" stroke-width="1.5" fill="#ffffc2" d="M1072 547.0h16L1080 533.0Z"/>
+<path stroke="#840000" stroke-width="1.5" fill="none" d="M1072 533.0h16"/>
+<text x="1067" y="538.0" font-size="11" fill="#006464" text-anchor="end" font-weight="normal" stroke="none">D12</text>
+<text x="1067" y="552.0" font-size="11" fill="#006464" text-anchor="end" font-weight="normal" stroke="none"></text>
+<path stroke="#008400" stroke-width="1.6" fill="none" d="M1080 520L1100 520"/>
+<circle cx="1080" cy="520" r="3" fill="#008400"/>
+<path stroke="#008400" stroke-width="1.6" fill="none" d="M1080 520L1080 508"/>
+<path stroke="#840000" stroke-width="1.5" fill="none" d="M1080 508v-10M1072 498h16"/>
+<text x="1080" y="493" font-size="12" fill="#840000" text-anchor="middle" font-weight="normal" stroke="none">+24V</text>
+<path stroke="#840000" stroke-width="1.5" fill="#ffffc2" d="M1120 510h16v60h-16Z"/>
+<path stroke="#840000" stroke-width="1.5" fill="none" d="M1100 520h20"/>
+<text x="1110" y="517" font-size="9" fill="#a90000" text-anchor="middle" font-weight="normal" stroke="none">1</text>
+<path stroke="#840000" stroke-width="1.5" fill="none" d="M1100 560h20"/>
+<text x="1110" y="557" font-size="9" fill="#a90000" text-anchor="middle" font-weight="normal" stroke="none">2</text>
+<text x="1128" y="504" font-size="12" fill="#006464" text-anchor="middle" font-weight="normal" stroke="none">J7</text>
+<text x="1128" y="586" font-size="11" fill="#006464" text-anchor="middle" font-weight="normal" stroke="none">Buzzer</text>
+<path stroke="#008400" stroke-width="1.6" fill="none" d="M1130 600L1214 600"/>
+<text x="1132" y="596" font-size="12" fill="#000" text-anchor="start" font-weight="normal" stroke="none">INHIBIT</text>
+<circle cx="1200" cy="600" r="3" fill="#008400"/>
+<path stroke="#840000" stroke-width="1.5" fill="none" d="M1200 600V616.0M1200 644.0V660"/>
+<path stroke="#840000" stroke-width="1.5" fill="#ffffc2" d="M1195 616.0h10v28h-10Z"/>
+<text x="1190" y="628.0" font-size="11" fill="#006464" text-anchor="end" font-weight="normal" stroke="none">R13</text>
+<text x="1190" y="642.0" font-size="11" fill="#006464" text-anchor="end" font-weight="normal" stroke="none">100k</text>
+<path stroke="#840000" stroke-width="1.5" fill="none" d="M1200 660v8M1191 668h18L1200 676Z"/>
+<path stroke="#840000" stroke-width="1.5" fill="none" d="M1214 586v28M1220 584v8M1220 596v8M1220 608v8M1220 588h20V560M1220 612h20V640M1220 600h20V612"/>
+<path stroke="#840000" stroke-width="1.5" fill="#840000" d="M1221 600l7 -4v8Z"/>
+<text x="1254" y="632" font-size="11" fill="#006464" text-anchor="start" font-weight="normal" stroke="none">Q4</text>
+<text x="1254" y="646" font-size="11" fill="#006464" text-anchor="start" font-weight="normal" stroke="none">N-MOSFET</text>
+<path stroke="#840000" stroke-width="1.5" fill="none" d="M1240 640v8M1231 648h18L1240 656Z"/>
+<path stroke="#008400" stroke-width="1.6" fill="none" d="M1240 560L1260 560"/>
+<circle cx="1240" cy="560" r="3" fill="#008400"/>
+<path stroke="#840000" stroke-width="1.5" fill="none" d="M1240 520V533.0M1240 547.0V560"/>
+<path stroke="#840000" stroke-width="1.5" fill="#ffffc2" d="M1232 547.0h16L1240 533.0Z"/>
+<path stroke="#840000" stroke-width="1.5" fill="none" d="M1232 533.0h16"/>
+<text x="1227" y="538.0" font-size="11" fill="#006464" text-anchor="end" font-weight="normal" stroke="none">D13</text>
+<text x="1227" y="552.0" font-size="11" fill="#006464" text-anchor="end" font-weight="normal" stroke="none"></text>
+<path stroke="#008400" stroke-width="1.6" fill="none" d="M1240 520L1260 520"/>
+<circle cx="1240" cy="520" r="3" fill="#008400"/>
+<path stroke="#008400" stroke-width="1.6" fill="none" d="M1240 520L1240 508"/>
+<path stroke="#840000" stroke-width="1.5" fill="none" d="M1240 508v-10M1232 498h16"/>
+<text x="1240" y="493" font-size="12" fill="#840000" text-anchor="middle" font-weight="normal" stroke="none">+24V</text>
+<path stroke="#840000" stroke-width="1.5" fill="#ffffc2" d="M1280 510h16v60h-16Z"/>
+<path stroke="#840000" stroke-width="1.5" fill="none" d="M1260 520h20"/>
+<text x="1270" y="517" font-size="9" fill="#a90000" text-anchor="middle" font-weight="normal" stroke="none">1</text>
+<path stroke="#840000" stroke-width="1.5" fill="none" d="M1260 560h20"/>
+<text x="1270" y="557" font-size="9" fill="#a90000" text-anchor="middle" font-weight="normal" stroke="none">2</text>
+<text x="1288" y="504" font-size="12" fill="#006464" text-anchor="middle" font-weight="normal" stroke="none">J8</text>
+<text x="1288" y="586" font-size="11" fill="#006464" text-anchor="middle" font-weight="normal" stroke="none">Inhibit</text>
+<text x="600" y="700" font-size="12" fill="#0000c2" text-anchor="start" font-weight="normal" stroke="none">outputs default off: a reset, a dead MCU or a broken wire closes the valve</text>
+<text x="600" y="718" font-size="12" fill="#0000c2" text-anchor="start" font-weight="normal" stroke="none">the valve is energise-to-open</text>
+<path stroke="#840000" stroke-width="1.5" fill="#ffffc2" d="M50 530h16v60h-16Z"/>
+<path stroke="#840000" stroke-width="1.5" fill="none" d="M66 540h20"/>
+<text x="74" y="537" font-size="9" fill="#a90000" text-anchor="middle" font-weight="normal" stroke="none">1</text>
+<path stroke="#840000" stroke-width="1.5" fill="none" d="M66 580h20"/>
+<text x="74" y="577" font-size="9" fill="#a90000" text-anchor="middle" font-weight="normal" stroke="none">2</text>
+<text x="58" y="524" font-size="12" fill="#006464" text-anchor="middle" font-weight="normal" stroke="none">J9</text>
+<text x="58" y="604" font-size="11" fill="#006464" text-anchor="middle" font-weight="normal" stroke="none">24 V in</text>
+<path stroke="#008400" stroke-width="1.6" fill="none" d="M86 540L100 540"/>
+<path stroke="#840000" stroke-width="1.5" fill="#ffffc2" d="M100 540h10M150 540h10M110 534h40v12h-40ZM110 540h40"/>
+<text x="130" y="528" font-size="11" fill="#006464" text-anchor="middle" font-weight="normal" stroke="none">F1</text>
+<text x="130" y="562" font-size="11" fill="#006464" text-anchor="middle" font-weight="normal" stroke="none">2A</text>
+<path stroke="#008400" stroke-width="1.6" fill="none" d="M160 540L175 540"/>
+<path stroke="#840000" stroke-width="1.5" fill="#ffffc2" d="M175 540h8M207 540h8M183 532v16L201 540ZM201 532v16"/>
+<text x="195" y="526" font-size="11" fill="#006464" text-anchor="middle" font-weight="normal" stroke="none">D2</text>
+<path stroke="#008400" stroke-width="1.6" fill="none" d="M215 540L280 540"/>
+<circle cx="240" cy="540" r="3" fill="#008400"/>
+<circle cx="225" cy="540" r="3" fill="#008400"/>
+<path stroke="#008400" stroke-width="1.6" fill="none" d="M225 540L225 528"/>
+<path stroke="#840000" stroke-width="1.5" fill="none" d="M225 528v-10M217 518h16"/>
+<text x="225" y="513" font-size="12" fill="#840000" text-anchor="middle" font-weight="normal" stroke="none">+24V</text>
+<path stroke="#840000" stroke-width="1.8" fill="none" d="M240 540V567.0M240 573.0V600M230 567.0h20M230 573.0h20"/>
+<text x="254" y="568.0" font-size="11" fill="#006464" text-anchor="start" font-weight="normal" stroke="none">C20</text>
+<text x="254" y="582.0" font-size="11" fill="#006464" text-anchor="start" font-weight="normal" stroke="none">47u</text>
+<path stroke="#840000" stroke-width="1.5" fill="none" d="M240 600v8M231 608h18L240 616Z"/>
+<path stroke="#008400" stroke-width="1.6" fill="none" d="M86 580L100 580L100 590"/>
+<path stroke="#840000" stroke-width="1.5" fill="none" d="M100 590v8M91 598h18L100 606Z"/>
+<path stroke="#840000" stroke-width="1.5" fill="#ffffc2" d="M300 520h90v70h-90Z"/>
+<text x="300" y="512" font-size="12" fill="#006464" text-anchor="start" font-weight="normal" stroke="none">U6</text>
+<text x="300" y="620" font-size="12" fill="#006464" text-anchor="start" font-weight="normal" stroke="none">Buck</text>
+<path stroke="#840000" stroke-width="1.5" fill="none" d="M280 540h20"/>
+<text x="306" y="544" font-size="11" fill="#006464" text-anchor="start" font-weight="normal" stroke="none">VIN</text>
+<text x="290" y="537" font-size="9" fill="#a90000" text-anchor="middle" font-weight="normal" stroke="none">1</text>
+<path stroke="#840000" stroke-width="1.5" fill="none" d="M390 540h20"/>
+<text x="384" y="544" font-size="11" fill="#006464" text-anchor="end" font-weight="normal" stroke="none">VOUT</text>
+<text x="400" y="537" font-size="9" fill="#a90000" text-anchor="middle" font-weight="normal" stroke="none">3</text>
+<path stroke="#840000" stroke-width="1.5" fill="none" d="M345 590v20"/>
+<text x="345" y="583" font-size="11" fill="#006464" text-anchor="middle" font-weight="normal" stroke="none">GND</text>
+<text x="349" y="602" font-size="9" fill="#a90000" text-anchor="start" font-weight="normal" stroke="none">2</text>
+<text x="345" y="556" font-size="11" fill="#840000" text-anchor="middle" font-weight="normal" stroke="none">24V to 5V</text>
+<path stroke="#008400" stroke-width="1.6" fill="none" d="M280 540L280 540"/>
+<path stroke="#840000" stroke-width="1.5" fill="none" d="M345 610v8M336 618h18L345 626Z"/>
+<path stroke="#008400" stroke-width="1.6" fill="none" d="M410 540L470 540"/>
+<circle cx="430" cy="540" r="3" fill="#008400"/>
+<path stroke="#840000" stroke-width="1.8" fill="none" d="M430 540V567.0M430 573.0V600M420 567.0h20M420 573.0h20"/>
+<text x="444" y="568.0" font-size="11" fill="#006464" text-anchor="start" font-weight="normal" stroke="none">C21</text>
+<text x="444" y="582.0" font-size="11" fill="#006464" text-anchor="start" font-weight="normal" stroke="none">22u</text>
+<path stroke="#840000" stroke-width="1.5" fill="none" d="M430 600v8M421 608h18L430 616Z"/>
+<path stroke="#008400" stroke-width="1.6" fill="none" d="M430 540L430 528"/>
+<path stroke="#840000" stroke-width="1.5" fill="none" d="M430 528v-10M422 518h16"/>
+<text x="430" y="513" font-size="12" fill="#840000" text-anchor="middle" font-weight="normal" stroke="none">+5V</text>
+<path stroke="#840000" stroke-width="1.5" fill="#ffffc2" d="M490 520h70v60h-70Z"/>
+<text x="490" y="512" font-size="12" fill="#006464" text-anchor="start" font-weight="normal" stroke="none">U7</text>
+<text x="490" y="610" font-size="12" fill="#006464" text-anchor="start" font-weight="normal" stroke="none">LDO</text>
+<path stroke="#840000" stroke-width="1.5" fill="none" d="M470 540h20"/>
+<text x="496" y="544" font-size="11" fill="#006464" text-anchor="start" font-weight="normal" stroke="none">IN</text>
+<text x="480" y="537" font-size="9" fill="#a90000" text-anchor="middle" font-weight="normal" stroke="none">1</text>
+<path stroke="#840000" stroke-width="1.5" fill="none" d="M560 540h20"/>
+<text x="554" y="544" font-size="11" fill="#006464" text-anchor="end" font-weight="normal" stroke="none">OUT</text>
+<text x="570" y="537" font-size="9" fill="#a90000" text-anchor="middle" font-weight="normal" stroke="none">3</text>
+<path stroke="#840000" stroke-width="1.5" fill="none" d="M525 580v20"/>
+<text x="525" y="573" font-size="11" fill="#006464" text-anchor="middle" font-weight="normal" stroke="none">GND</text>
+<text x="529" y="592" font-size="9" fill="#a90000" text-anchor="start" font-weight="normal" stroke="none">2</text>
+<text x="525" y="556" font-size="11" fill="#840000" text-anchor="middle" font-weight="normal" stroke="none">3.3 V</text>
+<path stroke="#840000" stroke-width="1.5" fill="none" d="M525 600v8M516 608h18L525 616Z"/>
+<path stroke="#008400" stroke-width="1.6" fill="none" d="M580 540L600 540L600 554"/>
+<path stroke="#840000" stroke-width="1.8" fill="none" d="M600 554V574.0M600 580.0V600M590 574.0h20M590 580.0h20"/>
+<text x="586" y="575.0" font-size="11" fill="#006464" text-anchor="end" font-weight="normal" stroke="none">C22</text>
+<text x="586" y="589.0" font-size="11" fill="#006464" text-anchor="end" font-weight="normal" stroke="none">10u</text>
+<path stroke="#840000" stroke-width="1.5" fill="none" d="M600 600v8M591 608h18L600 616Z"/>
+<circle cx="600" cy="540" r="3" fill="#008400"/>
+<path stroke="#008400" stroke-width="1.6" fill="none" d="M600 540L600 528"/>
+<path stroke="#840000" stroke-width="1.5" fill="none" d="M600 528v-10M592 518h16"/>
+<text x="600" y="513" font-size="12" fill="#840000" text-anchor="middle" font-weight="normal" stroke="none">+3V3</text>
+<text x="50" y="680" font-size="12" fill="#0000c2" text-anchor="start" font-weight="normal" stroke="none">+5V_SENS for the sensors comes off +5V through its own fuse</text>
+<path stroke="#840000" stroke-width="1" fill="none" d="M900 742H1316V816H900ZM900 766H1316M900 792H1316"/>
+<text x="908" y="759" font-size="11" fill="#000" text-anchor="start" font-weight="normal" stroke="none">File: h2_safety_controller.kicad_sch</text>
+<text x="908" y="785" font-size="13" fill="#000" text-anchor="start" font-weight="bold" stroke="none">Title: Hydrogen safety controller - concept</text>
+<text x="908" y="810" font-size="11" fill="#000" text-anchor="start" font-weight="normal" stroke="none">Size: A3     Date: 2026-12-14     Rev: 0.1</text>
+<text x="1308" y="810" font-size="11" fill="#000" text-anchor="end" font-weight="normal" stroke="none">Sheet 1/1</text>
+</svg></div>
+  <figcaption>A first concept schematic of the board (December 2026), before the detailed design: one input channel drawn in full, the safety microcontroller, two CAN buses and the four outputs. Values are placeholders for now.</figcaption>
 </figure>
 
 <article class="prose text">
-  <h2>Reading the sensors</h2>
-  <p>Six hydrogen sensors, tank pressure and tank temperature come in as analogue voltages. Each passes through a differential amplifier to reject cable noise, a 12-bit ADC and a digital filter. A buck converter takes the lorry's 24 V down to 3.3 V and 5 V.</p>
-
-  <h2>Two layers of safety logic</h2>
-  <p><strong>Layer 1</strong> is rule-based so it can be checked by hand: set points below the UN R134 limits, hysteresis so it cannot chatter, a persistence check so one spike cannot trip it, voting between sensors in the same zone, and plausibility checks that tell a failed sensor from a real leak.</p>
+  <h2>How it works</h2>
+  <p>Six hydrogen sensors, tank pressure and tank temperature come in as analogue voltages. Each one goes through a difference amplifier to reject noise picked up along the lorry&rsquo;s wiring, then a filter, then the microcontroller&rsquo;s ADC. The crash signal comes in over CAN with a counter, checksum and timeout, so a lost or corrupted message counts as a fault, and a second CAN bus sends diagnostics to the engine ECU.</p>
+  <p>The safety logic is rule-based so it can be checked by hand: set points below the UN R134 limits, hysteresis so it can&rsquo;t chatter, a persistence check so one spike can&rsquo;t trip it, and voting between sensors in the same zone. It puts the system in one of four states:</p>
 </article>
 
 <div class="text">
@@ -130,33 +568,9 @@
 </div>
 
 <article class="prose text">
-  <p><strong>Layer 2</strong> is a machine-learning model over all the inputs at once. It catches patterns no single limit would, such as tank pressure dipping while one hydrogen reading creeps up, each still inside its normal range. It is advisory only: it can make Layer 1 warn earlier but can never hold the valve open or override a trip.</p>
-
-  <h2>Fail-safe by design</h2>
-  <p>The crash signal arrives over CAN with a counter, checksum and timeout, so a lost or corrupted message counts as a fault. The valve is energise-to-open, so a dead board, a broken wire or a watchdog reset all close it.</p>
-
-  <h2>Choosing the hardware</h2>
-  <p>A weighted design matrix ruled out a safety PLC (too big) and relays alone (no CAN or smart layer). A safety-rated microcontroller edged a standard automotive one on functional safety, and I picked an NXP S32K3-series part: rated from -25 to 125 &deg;C, with safety documentation and internal monitoring built in.</p>
-</article>
-
-<div class="text">
-  <table class="data">
-    <thead><tr><th>Criterion</th><th class="num">Weight</th><th class="num">Standard MCU</th><th class="num">Safety MCU</th><th class="num">Safety PLC</th><th class="num">Relay only</th></tr></thead>
-    <tbody>
-      <tr><td>Functional safety support</td><td class="num">5</td><td class="num">3</td><td class="num">5</td><td class="num">5</td><td class="num">4</td></tr>
-      <tr><td>CAN and ADC channels</td><td class="num">4</td><td class="num">5</td><td class="num">5</td><td class="num">3</td><td class="num">1</td></tr>
-      <tr><td>Automotive temperature and robustness</td><td class="num">4</td><td class="num">5</td><td class="num">5</td><td class="num">2</td><td class="num">4</td></tr>
-      <tr><td>Can run the smart layer</td><td class="num">3</td><td class="num">4</td><td class="num">4</td><td class="num">2</td><td class="num">1</td></tr>
-      <tr><td>Cost</td><td class="num">3</td><td class="num">5</td><td class="num">3</td><td class="num">2</td><td class="num">5</td></tr>
-      <tr><td>Development effort</td><td class="num">3</td><td class="num">4</td><td class="num">3</td><td class="num">4</td><td class="num">3</td></tr>
-      <tr><td>Size</td><td class="num">2</td><td class="num">5</td><td class="num">5</td><td class="num">1</td><td class="num">3</td></tr>
-      <tr class="best"><td>Weighted total (out of 120)</td><td class="num"></td><td class="num">104</td><td class="num">105</td><td class="num">71</td><td class="num">73</td></tr>
-    </tbody>
-  </table>
-</div>
-
-<article class="prose text">
-  <p>I presented this workstream and its risk matrix at our feasibility review on 1 December 2026. The board design comes next, and I will add it here as it develops.</p>
+  <p>The valve is energise-to-open and every output is off by default, so a dead board, a broken wire or a reset all shut the hydrogen off. I picked an NXP S32K3 safety microcontroller over a standard automotive one, a safety PLC and plain relays, mainly for its functional safety support.</p>
+  <h2>What I&rsquo;m working on now</h2>
+  <p>As of December 2026 I&rsquo;m working on the board design itself, and on a machine-learning model that looks at all the sensors together to spot one drifting or failing early. That model will only ever be advisory: it can make the board warn sooner, but it can never hold the valve open. I&rsquo;ll update this page as the design develops.</p>
 </article>
 
 <nav class="next">

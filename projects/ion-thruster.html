@@ -16,7 +16,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../css/style.css?v=10">
+  <link rel="stylesheet" href="../css/style.css?v=12">
 </head>
 <body>
 
@@ -51,11 +51,11 @@
 
 <article class="prose text">
   <h2>How it works</h2>
-  <p>An electrohydrodynamic (EHD) thruster puts tens of kilovolts between a thin emitter and a larger collector. The field around the emitter is strong enough to ionise the air. The ions accelerate towards the collector and collide with neutral air molecules on the way, pushing them along. The result is a steady ionic wind and a small thrust, with nothing moving except the air.</p>
-  <p>The thrust is tiny and the efficiency depends heavily on electrode shape and spacing, so the interesting part is measuring it properly: the real thrust and the real electrical power going in.</p>
+  <p>An electrohydrodynamic (EHD) thruster puts tens of kilovolts between a thin emitter and a larger collector. The field around the emitter is strong enough to ionise the air. The ions accelerate towards the collector and collide with neutral air molecules on the way, pushing them along. So you get a steady ionic wind and a small amount of thrust, without any moving parts.</p>
+  <p>The thrust is tiny and the efficiency depends a lot on the electrode shape and spacing, so for me the interesting part was measuring it properly - the actual thrust and the actual electrical power going in.</p>
 
   <h2>Electrodes</h2>
-  <p>I designed the electrodes and their mount in SolidWorks and printed them, then made the printed parts conductive by chemical electroplating. That let me try different ring sizes and gaps quickly without machining metal. I changed the electrode geometry between prints to get more thrust for the same voltage.</p>
+  <p>I designed the electrodes and their mount in SolidWorks and printed them, then made the printed parts conductive by chemical electroplating. This meant I could try different ring sizes and gaps quickly without machining any metal, and I changed the geometry between prints to get more thrust for the same voltage.</p>
 
   <h2>Measuring thrust and power</h2>
   <p>The thruster sits on a load cell in a printed holder. An HX711 24-bit ADC reads the load cell and an Arduino turns it into grams of thrust. For power, the high-voltage side has a divider made of three 1 G&Omega; resistors over 1 k&Omega;, which brings tens of kilovolts down to a few millivolts that an amplifier can bring up to the Arduino's range. A 1 k&Omega; resistor on the collector side gives the current. Voltage times current gives the power actually used, and thrust over power gives the efficiency. The final version gives 5 g of thrust at about 3% electrical-to-kinetic efficiency.</p>
@@ -214,7 +214,7 @@
 
 <article class="prose text">
   <h2>Firmware: getting a clean reading</h2>
-  <p>Two things spoil the reading. The high-voltage supply puts noise and large spikes on the load cell, and the load cell creeps as it warms up, so the zero drifts during a run. Each reading is a trimmed mean of 20 samples: sort them, drop the top and bottom quarter, average the rest, so the spikes never reach the result. For creep, the stand warms up for 20 minutes, tares, then logs the unloaded reading for three minutes and fits a straight line to it. That slope is taken back out of every reading once the HV is on.</p>
+  <p>There were two problems with the reading. The high-voltage supply puts noise and large spikes on the load cell, and the load cell creeps as it warms up, so the zero drifts during a run. Each reading is a trimmed mean of 20 samples: sort them, drop the top and bottom quarter, average the rest, which gets rid of the spikes. For creep, the stand warms up for 20 minutes, tares, then logs the unloaded reading for three minutes and fits a straight line to it. That slope is taken back out of every reading once the HV is on.</p>
 <pre class="code"><span class="c">// Trimmed mean: the HV spikes land in the tails and get thrown away</span>
 int trim = N / 4;
 float total = 0;

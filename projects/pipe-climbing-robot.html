@@ -16,7 +16,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../css/style.css?v=10">
+  <link rel="stylesheet" href="../css/style.css?v=12">
 </head>
 <body>
 
@@ -51,7 +51,7 @@
 
 <article class="prose text">
   <h2>The brief</h2>
-  <p>Climb a 2.2 m vertical copper pipe, 22 mm across, and come back down, all under 1 kg. Points came from holding the start position hands-free, holding against the top barrier with a light and buzzer going, and dropping a chain within 400 to 900 mm of the base.</p>
+  <p>Climb a 2.2 m vertical copper pipe, 22 mm across, and come back down, all under 1 kg. Microcontrollers weren&rsquo;t allowed, so any control had to be done with analogue electronics. Points came from holding the start position hands-free, holding against the top barrier with a light and buzzer going, and dropping a chain within 400 to 900 mm of the base.</p>
 
   <h2>Design</h2>
   <p>A stack of laser-cut discs around the pipe made it quick to change things between tests. Springs never gave the wheels enough grip, so we moved to a nut-tightened clamp, and one high-torque motor beat two on weight. I designed the final driving wheel, with a metal insert so the shaft cannot slip, and V-shaped guide wheels that touch the pipe at as few points as possible.</p>
@@ -64,7 +64,7 @@
 
 <article class="prose text">
   <h2>Sizing the motor and wheel</h2>
-  <p>I wrote a MATLAB script to compare motors before we bought anything. For a given motor, wheel radius and robot mass it works out the torque needed, the operating point on the motor curve, the climb speed and the factor of safety. Sweeping the wheel radius finds the fastest wheel for each mass, and shows how much every gram we cut was worth. It predicted about 0.34 m/s for the final robot with a 37.5 mm wheel; the real thing managed about 0.4 m/s, so the 50% efficiency and 20% slip I assumed were on the safe side.</p>
+  <p>I wrote a MATLAB script to compare motors before we bought anything. For a given motor, wheel radius and robot mass it works out the torque needed, the operating point on the motor curve, the climb speed and the factor of safety. Sweeping the wheel radius finds the fastest wheel for each mass, and showed how much speed we would gain by cutting weight. It predicted about 0.34 m/s for the final robot with a 37.5 mm wheel; the real thing managed about 0.4 m/s, so the 50% efficiency and 20% slip I assumed were on the safe side.</p>
 </article>
 
 <figure class="fig mid plain">
@@ -74,12 +74,12 @@
 
 <article class="prose text">
   <h2>Cutting the weight</h2>
-  <p>The first full build weighed 1350 g, with four circuit boards, three switches and unreliable electronics. I led the redesign: one battery mount with better weight distribution, every circuit on one board and two SPDT switches, which took the final robot to 850 g. There is no microcontroller: the timing for the top hold, light and buzzer is analogue logic around a 555 timer, on a double-sided board the team designed in KiCad and milled on a Carvera CNC.</p>
+  <p>The first full build weighed 1350 g, with four circuit boards, three switches and unreliable electronics. I led the redesign: one battery mount with better weight distribution, every circuit on one board and two SPDT switches, which took the final robot to 850 g. As microcontrollers were banned, the timing for the top hold, light and buzzer is analogue logic around a 555 timer, on a double-sided board the team designed in KiCad and milled on a Carvera CNC.</p>
 </article>
 
 <figure class="fig mid">
   <img width="1509" height="706" src="../img/pc-pcb-3d.jpg" alt="3D view of the robot's control board with a 555 timer, relays, buzzer and capacitors" loading="lazy">
-  <figcaption>The team's control board in KiCad: all the timing is analogue, with no microcontroller.</figcaption>
+  <figcaption>The team's control board in KiCad: all the timing is analogue, as microcontrollers were not allowed.</figcaption>
 </figure>
 
 <article class="prose text">
