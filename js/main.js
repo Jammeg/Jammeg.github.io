@@ -24,36 +24,36 @@
   // A specific skill with no projects ([]) is one I have but no project on this site shows.
   var TREE = [
     ["Mechanical", "#d9541e", 1, [
-      ["CAD",                    [2, 2, 2, 0, 0, 2, 2, 0, 0], [["SolidWorks assemblies", [0, 2]], ["Parametric global variables", [0]], ["FEA", [0]], ["Studio renders", [2]], ["AutoCAD", [5]], ["Revit", [5]]]],
-      ["Design for manufacture", [2, 1, 2, 0, 0, 2, 1, 0, 0], [["3D printing (FDM)", [0, 1, 2, 5, 6]], ["SLA resin printing", []], ["Rapid prototyping", [0, 1, 2]], ["Silicone moulding", [0]], ["Jigs and fixtures", [5]]]],
+      ["CAD",                    [2, 2, 2, 0, 0, 2, 2, 0, 0], [["SolidWorks assemblies", [0, 2]], ["Parametric modelling", [0]], ["FEA", [0]], ["Rendering and visualisation", [2]], ["AutoCAD", [5]], ["Revit", [5]]]],
+      ["Design for manufacture", [2, 1, 2, 0, 0, 2, 1, 0, 0], [["3D printing (FDM)", [0, 1, 2, 5, 6]], ["SLA resin printing", []], ["Rapid prototyping", [0, 1, 2]], ["Silicone moulding", [0]], ["Jig and fixture design", [5]]]],
       ["Workshop processes",     [0, 2, 1, 0, 0, 0, 0, 0, 0], [["Laser cutting", [2]], ["CNC milling", [2]], ["Metal machining", []], ["Electroplating", [1]]]],
-      ["Magnetic design",        [2, 0, 0, 0, 0, 0, 0, 0, 0], [["Passive magnetic alignment", [0]], ["Slotted magnet bars", [0]]]],
-      ["Testing and lab work",   [2, 2, 0, 0, 0, 0, 0, 0, 0], [["Mock circulatory loop", [0]], ["Load-cell thrust stand", [1]], ["Mechanical lab equipment", []]]],
-      ["Lean manufacturing",     [0, 0, 0, 0, 0, 0, 0, 2, 0], [["5S", [7]], ["SMED changeovers", [7]], ["TIMWOODS waste analysis", [7]]]]
+      ["Magnetic design",        [2, 0, 0, 0, 0, 0, 0, 0, 0], [["Passive magnetic alignment", [0]], ["Permanent magnet arrays", [0]]]],
+      ["Testing and lab work",   [2, 2, 0, 0, 0, 0, 0, 0, 0], [["Flow-loop testing", [0]], ["Test rig design", [1]], ["Mechanical testing", []]]],
+      ["Lean manufacturing",     [0, 0, 0, 0, 0, 0, 0, 2, 0], [["5S", [7]], ["SMED", [7]], ["Lean waste analysis", [7]]]]
     ]],
     ["Management", "#7d4fae", 1, [
-      ["Leading a team",         [2, 0, 2, 0, 0, 0, 0, 0, 1], [["Mechanical team of 40+", [0]], ["Weekly design sessions", [0]], ["Six-person design team", [2]], ["Electronics coursework group", [8]], ["Mentoring first-years", [0]]]],
-      ["Project management",     [2, 0, 2, 0, 1, 0, 0, 0, 0], [["Splitting work across sub-teams", [0]], ["Weighted design matrix", [4]], ["Risk matrix", [4]], ["Cross-functional teamwork", []]]],
-      ["Technical presenting",   [2, 0, 2, 1, 2, 0, 0, 0, 0], [["Judges' Q&A at ISMCS", [0]], ["Lecture at Wuhan University", [0]], ["Best Presentation, IMechE", [2]], ["Feasibility review", [4]], ["Outreach talks", [0]]]],
-      ["Root cause analysis",    [1, 0, 1, 0, 0, 0, 2, 2, 0], [["Sealing after water damage", [6]], ["Electrical fault finding", [7]]]],
-      ["Grants and reports",     [2, 0, 0, 0, 0, 0, 0, 0, 1], [["IMechE grant, £750", [0]], ["Competition report", [0]], ["Technical reports", [8]]]]
+      ["Leading a team",         [2, 0, 2, 0, 0, 0, 0, 0, 1], [["Team of 40+", [0]], ["Running technical meetings", [0]], ["Leading project teams", [2]], ["Group project leadership", [8]], ["Mentoring and onboarding", [0]]]],
+      ["Project management",     [2, 0, 2, 0, 1, 0, 0, 0, 0], [["Work breakdown", [0]], ["Decision matrices", [4]], ["Risk assessment", [4]], ["Cross-functional teamwork", []]]],
+      ["Technical presenting",   [2, 0, 2, 1, 2, 0, 0, 0, 0], [["Technical Q&A with judges", [0]], ["University guest lecture", [0]], ["Competition pitching", [2]], ["Design reviews", [4]], ["Public engagement", [0]]]],
+      ["Root cause analysis",    [1, 0, 1, 0, 0, 0, 2, 2, 0], [["Failure analysis", [6]], ["Electrical fault finding", [7]]]],
+      ["Grants and reports",     [2, 0, 0, 0, 0, 0, 0, 0, 1], [["Funding applications", [0]], ["Competition reports", [0]], ["Technical reports", [8]]]]
     ]],
     ["Electronics", "#2f6db5", -1, [
       ["Circuit design",         [1, 2, 2, 0, 2, 0, 1, 0, 2], [["LTspice simulation", [8]], ["Class-AB amplifiers", [8]], ["Differential amplifiers", [4]], ["KiCad schematics and PCBs", [1, 2]]]],
-      ["Embedded C/C++",         [0, 2, 0, 0, 1, 0, 0, 0, 0], [["Arduino", [1]], ["Trimmed-mean filtering", [1]], ["Drift compensation", [1]], ["CAN messaging", [4]]]],
-      ["Digital logic",          [0, 0, 0, 0, 0, 0, 0, 0, 0], [["Verilog", []], ["Icarus Verilog testbenches", []]]],
-      ["Sensors",                [1, 2, 0, 0, 2, 0, 0, 0, 0], [["Load cells (HX711)", [1]], ["Hydrogen sensors", [4]], ["Flow sensors", [0]]]],
+      ["Embedded C/C++",         [0, 2, 0, 0, 1, 0, 0, 0, 0], [["Arduino", [1]], ["Digital filtering", [1]], ["Sensor calibration", [1]], ["CAN messaging", [4]]]],
+      ["Digital logic",          [0, 0, 0, 0, 0, 0, 0, 0, 0], [["Verilog", []], ["Testbench verification", []]]],
+      ["Sensors",                [1, 2, 0, 0, 2, 0, 0, 0, 0], [["Load cells and ADCs", [1]], ["Gas sensing", [4]], ["Flow sensors", [0]]]],
       ["Test and measurement",   [0, 1, 0, 0, 0, 0, 0, 0, 0], [["Oscilloscopes", []], ["Data acquisition", [1]], ["Signal processing", [1]], ["Soldering and wiring", []]]],
-      ["Power electronics and HV", [1, 2, 0, 0, 1, 0, 1, 2, 1], [["25 kV supply", [1]], ["Wireless power (TET)", [0]], ["Three-phase networks", [8]], ["Buck converters", [4]]]],
-      ["Functional safety",      [0, 0, 0, 0, 2, 0, 0, 1, 0], [["Fail-safe valve logic", [4]], ["Sensor voting", [4]]]],
-      ["Commissioning",          [0, 1, 1, 0, 0, 0, 2, 2, 0], [["Fuel cells and inverters", [7]], ["Resistance checks", [7]]]]
+      ["Power electronics and HV", [1, 2, 0, 0, 1, 0, 1, 2, 1], [["High-voltage design", [1]], ["Inductive power transfer", [0]], ["Three-phase networks", [8]], ["Buck converters", [4]]]],
+      ["Functional safety",      [0, 0, 0, 0, 2, 0, 0, 1, 0], [["Fail-safe design", [4]], ["Redundancy and voting", [4]]]],
+      ["Commissioning",          [0, 1, 1, 0, 0, 0, 2, 2, 0], [["Fuel cells and inverters", [7]], ["Electrical safety testing", [7]]]]
     ]],
     ["Software", "#23917f", -1, [
-      ["Python",                 [0, 0, 0, 2, 0, 0, 0, 0, 2], [["OpenCV video processing", [3]], ["NumPy phasor solver", [8]], ["Markov-chain simulation", [8]]]],
-      ["MATLAB",                 [0, 0, 2, 0, 0, 0, 0, 0, 2], [["Torque and speed model", [2]], ["Regression models", [8]]]],
+      ["Python",                 [0, 0, 0, 2, 0, 0, 0, 0, 2], [["Video processing (OpenCV)", [3]], ["Numerical methods", [8]], ["Stochastic simulation", [8]]]],
+      ["MATLAB",                 [0, 0, 2, 0, 0, 0, 0, 0, 2], [["System modelling", [2]], ["Regression models", [8]]]],
       ["Optimisation",           [0, 0, 2, 2, 0, 0, 0, 0, 1], [["Particle swarm", [3]], ["Monte Carlo", [3, 8]], ["Parameter sweeps", [2]]]],
-      ["Statistics and data",    [1, 2, 1, 2, 0, 0, 0, 0, 2], [["Distribution fitting", [3]], ["Kolmogorov-Smirnov tests", [3, 8]], ["Adjusted R²", [8]]]],
-      ["Machine learning",       [0, 0, 0, 1, 2, 0, 0, 0, 0], [["Computer vision (YOLOv8)", [3]], ["Sensor-health model", [4]]]]
+      ["Statistics and data",    [1, 2, 1, 2, 0, 0, 0, 0, 2], [["Distribution fitting", [3]], ["Hypothesis testing", [3, 8]], ["Model selection", [8]]]],
+      ["Machine learning",       [0, 0, 0, 1, 2, 0, 0, 0, 0], [["Object detection (YOLO)", [3]], ["Anomaly detection", [4]]]]
     ]]
   ];
 
