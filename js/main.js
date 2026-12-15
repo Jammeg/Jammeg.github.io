@@ -196,7 +196,7 @@
     });
 
     svg.addEventListener("click", function (e) {
-      if (!e.target.closest || !e.target.closest(".node")) { locked = null; syncPressed(-1); restore(); }
+      if (!e.target.closest || !e.target.closest(".node")) { locked = null; syncPressed(-1); restoreNow(); }
     });
     return svg;
   }
@@ -206,7 +206,7 @@
   function clear() {
     host.classList.remove("focus");
     all().forEach(function (o) { o.el.classList.remove("on", "on2"); o.edge.classList.remove("on", "on2"); });
-    pills.forEach(function (b) { b.classList.remove("on", "hint", "hint2"); });
+    pills.forEach(function (b) { b.classList.remove("on", "is-hint", "is-hint2"); });
     link.hidden = true;
   }
   function lightArea(A) { A.el.classList.add("on"); A.edge.classList.add("on"); }
@@ -235,12 +235,12 @@
     clear(); host.classList.add("focus");
     lightSkill(S, "on2");
     S.leaves.forEach(function (L) { lightLeaf(L); });
-    S.v.forEach(function (v, pi) { if (v) pills[pi].classList.add(v === 2 ? "hint2" : "hint"); });
+    S.v.forEach(function (v, pi) { if (v) pills[pi].classList.add(v === 2 ? "is-hint2" : "is-hint"); });
   }
   function showLeaf(L) {
     clear(); host.classList.add("focus");
     lightLeaf(L, "on2");
-    hintPills(L.p, "hint2");
+    hintPills(L.p, "is-hint2");
   }
   function showArea(A) {
     clear(); host.classList.add("focus");
@@ -248,10 +248,13 @@
     A.skills.forEach(function (S) {
       lightSkill(S, "on");
       S.leaves.forEach(function (L) { lightLeaf(L); });
-      S.v.forEach(function (v, pi) { if (v) pills[pi].classList.add("hint"); });
+      S.v.forEach(function (v, pi) { if (v) pills[pi].classList.add("is-hint"); });
     });
   }
-  function restore() { if (locked) locked(); else clear(); }
+  function restoreNow() { clearTimeout(restoreT); if (locked) locked(); else clear(); }
+  // Leaving a dot waits a moment before clearing, so sliding between close dots does not flash the map.
+  var restoreT;
+  function restore() { clearTimeout(restoreT); restoreT = setTimeout(restoreNow, 110); }
   function syncPressed(pi) { pills.forEach(function (b, j) { b.setAttribute("aria-pressed", j === pi ? "true" : "false"); }); }
 
   // ---------- build ----------
@@ -262,7 +265,7 @@
     b.type = "button";
     b.textContent = p[0];
     b.setAttribute("aria-pressed", "false");
-    b.addEventListener("mouseenter", function () { showProject(i); });
+    b.addEventListener("mouseenter", function () { clearTimeout(restoreT); showProject(i); });
     b.addEventListener("mouseleave", restore);
     b.addEventListener("focus", function () { showProject(i); });
     b.addEventListener("blur", restore);
@@ -270,7 +273,7 @@
       var on = b.getAttribute("aria-pressed") !== "true";
       locked = on ? function () { showProject(i); } : null;
       syncPressed(on ? i : -1);
-      restore();
+      restoreNow();
     });
     bar.appendChild(b);
     pills.push(b);
@@ -288,7 +291,7 @@
   host.appendChild(scroller);
 
   function bind(o, show) {
-    var fn = function () { show(o); };
+    var fn = function () { clearTimeout(restoreT); show(o); };
     o.el.addEventListener("mouseenter", fn);
     o.el.addEventListener("mouseleave", restore);
     o.el.addEventListener("focus", fn);
@@ -297,7 +300,7 @@
       locked = locked && locked.o === o ? null : fn;
       if (locked) locked.o = o;
       syncPressed(-1);
-      restore();
+      restoreNow();
     });
   }
   areas.forEach(function (A) { bind(A, showArea); });

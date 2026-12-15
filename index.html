@@ -13,12 +13,11 @@
   <meta property="og:url" content="https://jamiemegoran.com/">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=12">
+  <link rel="preload" href="fonts/dm-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/style.css?v=15">
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 
 <nav class="nav" aria-label="Main">
   <a href="#projects" aria-current="page">Projects</a>
@@ -38,9 +37,9 @@
   </div>
 </header>
 
-<main>
+<main id="main">
   <section id="projects" class="wrap">
-    <p class="hint">Click a project to read more.</p>
+    <h2 class="grid-hint">Projects</h2>
 
     <div class="grid">
       <a class="tile feature" href="projects/durham-heart">
@@ -56,7 +55,7 @@
       </a>
 
       <a class="tile" href="projects/pipe-climbing-robot">
-        <div class="tile-img"><img width="1600" height="1200" src="img/pc-robot.jpg" alt="The finished pipe-climbing robot: laser-cut plywood discs around a central pipe" loading="lazy"></div>
+        <div class="tile-img"><img width="1080" height="1080" src="img/pc-robot-sq.jpg" alt="The finished pipe-climbing robot: laser-cut plywood discs around a central pipe" loading="lazy"></div>
         <div class="tile-meta"><h3>Pipe-climbing robot</h3><span>2026</span></div>
         <p>Project lead of a six-person team. Won the IMechE Design Challenge North East against 8 universities, plus Best Presentation and Best Poster.</p>
       </a>
@@ -168,7 +167,7 @@
           <text x="300" y="556" font-size="12.5" fill="#6e6e73" text-anchor="middle">Valve is energise-to-open: a dead board or broken wire shuts the hydrogen off</text>
           </svg>
         </div>
-        <div class="tile-meta"><h3>Hydrogen lorry safety controller</h3><span>In progress</span></div>
+        <div class="tile-meta"><h3>Hydrogen lorry safety controller</h3><span><i class="dot" aria-hidden="true"></i>In progress</span></div>
         <p>My workstream in a six-person design project converting a lorry engine to hydrogen: the controller board that watches for leaks.</p>
       </a>
     </div>
@@ -196,31 +195,31 @@
     </div>
     <div class="list">
       <a class="list-row" href="about#experience">
-        <h4>Hydrogen power unit commissioning, Siemens Energy</h4><span class="yr">2026</span>
+        <h3>Hydrogen power unit commissioning, Siemens Energy</h3><span class="yr">2026</span>
         <p>Summer placement helping commission four hydrogen power units for Geopura: inverter and fuel cell set-up, resistance checks and electrical fault finding.</p>
       </a>
       <div class="list-row">
-        <h4>LM4780 power amplifier: analysis and improvement</h4><span class="yr">2026</span>
+        <h3>LM4780 power amplifier: analysis and improvement</h3><span class="yr">2026</span>
         <p>Electronics coursework: I led our group of three. We modelled a 2 &times; 60 W class-AB amplifier using an adapted LM3886 PSpice model, found the reference schematic had one channel wired with positive feedback, and matched theory to within 0.01 dB of gain. Redesigning it for a &plusmn;25 V supply with a bridged output and a 4 &Omega; load took it from 32 W to 63 W per channel at 1% distortion, against a 55 W target.</p>
       </div>
       <div class="list-row">
-        <h4>Three-phase network analysis in Python</h4><span class="yr">2026 - 27</span>
+        <h3>Three-phase network analysis in Python</h3><span class="yr">2026 - 27</span>
         <p>Electrical coursework: a phasor solver for a generator feeding two lines and three loads, one of them delta-connected. Working back from the far busbar with KCL and KVL in complex numbers, it finds every current and voltage, the real and reactive power and power factor of each part, and the capacitor bank needed to bring the power factor up to 0.96.</p>
       </div>
       <div class="list-row">
-        <h4>Regression and reliability modelling</h4><span class="yr">2026 - 27</span>
+        <h3>Regression and reliability modelling</h3><span class="yr">2026 - 27</span>
         <p>Probability and Statistics coursework: twelve regression models of fuel use for 82 cars in MATLAB, compared by adjusted R&sup2; with Kolmogorov-Smirnov checks on the residuals, and a Markov-chain simulation in Python of 100 generators failing and being repaired under four regimes, run 1000 times each.</p>
       </div>
       <div class="list-row">
-        <h4>Button debouncer in Verilog</h4><span class="yr">2026</span>
+        <h3>Button debouncer in Verilog</h3><span class="yr">2026</span>
         <p>A parameterised debouncer with a two-flip-flop synchroniser and a stability counter, verified against its own testbench in Icarus Verilog.</p>
       </div>
       <div class="list-row">
-        <h4>Custom FPV racing drone</h4><span class="yr">2024 - 25</span>
+        <h3>Custom FPV racing drone</h3><span class="yr">2024 - 25</span>
         <p>Designed and built a racing drone with an 8:1 thrust-to-weight ratio and a top speed of about 150 km/h, then sealed and filtered it after water killed a motor.</p>
       </div>
       <a class="list-row" href="about#experience">
-        <h4>Wire spool jig for bridge inspections, AECOM</h4><span class="yr">2024</span>
+        <h3>Wire spool jig for bridge inspections, AECOM</h3><span class="yr">2024</span>
         <p>Redesigned a jig for East Coast railway bridge inspections in AutoCAD, cutting material and print time by 40%. The inspection team still use it.</p>
       </a>
     </div>
@@ -300,6 +299,6 @@
   <div class="foot"><span>&copy; 2026 Jamie Megoran</span><span>Durham and Newcastle, UK</span></div>
 </footer>
 
-<script src="js/main.js?v=11"></script>
+<script src="js/main.js?v=12"></script>
 </body>
 </html>

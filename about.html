@@ -13,12 +13,11 @@
   <meta property="og:url" content="https://jamiemegoran.com/about">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=12">
+  <link rel="preload" href="fonts/dm-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/style.css?v=15">
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 
 <nav class="nav" aria-label="Main">
   <a href="./#projects">Projects</a>
@@ -26,14 +25,14 @@
   <a class="cta" href="#contact">Contact</a>
 </nav>
 
-<main class="wrap">
+<main id="main" class="wrap">
   <section class="about-top">
     <div>
       <h1>About me</h1>
       <p>I'm Jamie, a second-year engineering student at Durham University (St John's College). I'm doing an MEng in General Engineering, specialising in electronic and electrical, and I'm from Newcastle. I got 83% in first year, which came with an Outstanding Achievement Award.</p>
       <p>Most of my time outside lectures goes on Durham Heart, a student team designing an artificial heart, and this year I lead the mechanical side. In October we took it to the Heart Hackathon in Suzhou, where we won Best Addressed Challenge Statement for cutting the pump&rsquo;s power by 60%. I also got to give a lecture on our design at Wuhan University, which at 19 was a bit surreal.</p>
       <p>Last summer I was at Siemens Energy helping commission hydrogen power units. At home I like building things - so far a 25 kV ion thruster and a racing drone, and there's usually something on the 3D printer. The projects I enjoy most are the ones where electronics and mechanical design meet and I get to test whether it actually works.</p>
-      <div class="links" style="display:flex;gap:10px;margin-top:26px;flex-wrap:wrap">
+      <div class="links about-links">
         <a class="btn" href="mailto:jamie.megoran@outlook.com">Email me</a>
         <a class="btn ghost" href="https://www.linkedin.com/in/jamiemegoran" rel="noopener">LinkedIn</a>
       <a class="btn ghost" href="Jamie_Megoran_CV.pdf" download>Download CV</a>
